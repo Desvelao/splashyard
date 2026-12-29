@@ -35,7 +35,7 @@
     "@colyseus/sdk": "0.18.10",
     "@playwright/test": "1.66.1",
     "@types/express": "^5.0.6",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/ws": "^8.18.2",
     "playcanvas": "2.25.0",
