@@ -30,7 +30,7 @@ jobs:
             echo "version=${GITHUB_REF_NAME#v}"
             echo "image=$(jq -r .registry app.json)/$id"
           } >> "$GITHUB_OUTPUT"
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - env:
           VERSION: ${{ steps.names.outputs.version }}
         run: docker buildx build --target packages --build-arg VERSION="$VERSION" --output release .
@@ -88,7 +88,7 @@ jobs:
         with:
           name: packages
           path: release
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
       # A draft first, so that a failure leaves nothing for others to see, and "latest" where it was.
       - run: |
