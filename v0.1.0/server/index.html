@@ -1,0 +1,1587 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A colourful, child-friendly first-person splash game in the browser">
+      
+      
+      
+        <link rel="canonical" href="https://desvelao.github.io/splashyard/v0.1.0/server/">
+      
+      
+        <link rel="prev" href="../install/">
+      
+      
+        <link rel="next" href="../https/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Settings of the server - Splashyard</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#settings-of-the-server" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Splashyard" class="md-header__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Splashyard
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Settings of the server
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Splashyard" class="md-nav__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Splashyard
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings of the server
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings of the server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#let-others-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let others play
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serveryaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        server.yaml
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="server.yaml">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#change-serveryaml-with-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change server.yaml with Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serverenv-and-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        server.env and .env
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-the-ports-of-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change the ports of Docker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behind-a-web-server-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behind a web server of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installing-the-game-and-playing-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing the game, and playing offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-settings-cannot-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the settings cannot do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-for-prometheus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics for Prometheus
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../https/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The accounts and their password
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the server keeps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update, uninstall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Play
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play together
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accounts and progress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run from the sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#let-others-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let others play
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serveryaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        server.yaml
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="server.yaml">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#change-serveryaml-with-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change server.yaml with Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serverenv-and-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        server.env and .env
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-the-ports-of-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change the ports of Docker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behind-a-web-server-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behind a web server of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installing-the-game-and-playing-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing the game, and playing offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-settings-cannot-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the settings cannot do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-for-prometheus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics for Prometheus
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="settings-of-the-server">Settings of the server<a class="headerlink" href="#settings-of-the-server" title="Permanent link">&para;</a></h1>
+<p>There are two files. Both count after a restart.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Secrets (and with Docker, addresses and ports)</th>
+<th>Everything else</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deb, rpm</td>
+<td><code>/etc/splashyard/server.env</code></td>
+<td><code>/etc/splashyard/config/server.yaml</code></td>
+</tr>
+<tr>
+<td>tar</td>
+<td><code>server.env</code></td>
+<td><code>config/server.yaml</code></td>
+</tr>
+<tr>
+<td>Docker</td>
+<td><code>.env</code> and <code>compose.override.yaml</code> beside <code>compose.yaml</code>; make them yourself</td>
+<td><code>/data/config/server.yaml</code> in the container, see <a href="#change-serveryaml-with-docker">below</a></td>
+</tr>
+</tbody>
+</table>
+<p>The first start makes <code>server.yaml</code>. With deb and rpm it belongs to the user <code>splashyard</code>, which the panel writes it as: a file copied there as root needs <code>sudo chown splashyard: &lt;file&gt;</code>. Restart with <code>sudo systemctl restart splashyard</code>, with Ctrl+C and <code>bin/splashyard</code>, or with <code>docker compose up -d</code> after a change in <code>.env</code> or <code>compose.override.yaml</code> and <code>docker compose restart game</code> after one in <code>server.yaml</code>.</p>
+<p>If you run the game <a href="../from-sources/">from the sources</a>, its page tells where the files are.</p>
+<h2 id="let-others-play">Let others play<a class="headerlink" href="#let-others-play" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Without <a href="../https/">HTTPS</a>, passwords can be read on the way. That is acceptable at most in your own home network.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">deb, rpm, tar</label><label for="__tabbed_1_2">Docker</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>In <code>server.yaml</code>, with the address of this computer, or <code>0.0.0.0</code> for all of its addresses:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">server</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.1.20</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>In <code>compose.override.yaml</code>, which needs Docker Compose 2.24.4 or later:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">game</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="kt">!override</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"192.168.1.20:8080:8080"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8081:8081"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>After a restart, others open <code>http://192.168.1.20:8080</code>. <code>hostname -I</code> tells the addresses of the computer. If a firewall runs, open the port, for example <code>sudo ufw allow 8080/tcp</code>.</p>
+<p>On the internet, also set <code>signup: closed</code> as soon as everybody has an account, and think about whether <code>guests: all</code> is what you want.</p>
+<h2 id="serveryaml">server.yaml<a class="headerlink" href="#serveryaml" title="Permanent link">&para;</a></h2>
+<p>The first value is the default, also if the file or a line is missing. The server does not start with a misspelled setting. Changes by hand need a restart; changes in the <a href="../administration/">panel</a> do not.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.host</code>, <code>server.port</code></td>
+<td><code>127.0.0.1</code>, <code>8080</code></td>
+<td>Where the game can be reached. Not with Docker</td>
+</tr>
+<tr>
+<td><code>server.time_zone</code></td>
+<td>such as <code>Europe/Madrid</code>; that of the computer, with Docker UTC</td>
+<td>Decides when a new day begins, for the playing time and the backups</td>
+</tr>
+<tr>
+<td><code>server.gateways</code></td>
+<td>a list, none</td>
+<td>Addresses or names of web servers in front, see <a href="#behind-a-web-server-of-your-own">below</a></td>
+</tr>
+<tr>
+<td><code>admin.host</code>, <code>admin.port</code></td>
+<td><code>127.0.0.1</code>, <code>8081</code></td>
+<td>Where the panel can be reached. Not with Docker</td>
+</tr>
+<tr>
+<td><code>accounts.types</code></td>
+<td><code>[family, regular]</code>, or only one of them</td>
+<td>Which new accounts are allowed. <strong>Family:</strong> managed by parents, with a PIN, up to six players and limits. <strong>Regular:</strong> one player, without a PIN and without limits. Existing accounts of the other type go on working</td>
+</tr>
+<tr>
+<td><code>accounts.signup</code></td>
+<td><code>open</code>, <code>closed</code></td>
+<td>Whether everybody can create an account, or only the administrator</td>
+</tr>
+<tr>
+<td><code>accounts.parental_controls</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>The PIN, and the limits for playing together and playing time</td>
+</tr>
+<tr>
+<td><code>guests</code></td>
+<td><code>all</code>, <code>alone</code>, <code>none</code></td>
+<td>What people can do without an account: play alone and together, only alone, or nothing</td>
+</tr>
+<tr>
+<td><code>progression.enabled</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>Whether matches bring points, levels and stickers. Switched off, nothing is deleted, and playing time is still counted</td>
+</tr>
+<tr>
+<td><code>progression.lock_items</code></td>
+<td><code>false</code>, <code>true</code></td>
+<td>Whether some hats, things for the back and extras have to be earned. Otherwise everybody can choose everything. Has no effect without progression</td>
+</tr>
+<tr>
+<td><code>custom_names</code></td>
+<td><code>false</code>, <code>true</code></td>
+<td>Whether players can type their own name (2 to 16 letters, numbers, spaces, <code>-</code>, <code>'</code> and <code>_</code>). Others in a room see it, and there is no filter for words. Switched off again, typed names are kept but not shown</td>
+</tr>
+<tr>
+<td><code>metrics.enabled</code></td>
+<td><code>false</code>, <code>true</code></td>
+<td>Totals for Prometheus, see <a href="#metrics-for-prometheus">below</a></td>
+</tr>
+<tr>
+<td><code>metrics.token</code></td>
+<td>none, or 16 to 200 characters</td>
+<td>Sent as a bearer token to read the metrics</td>
+</tr>
+<tr>
+<td><code>weapons.own_choice</code></td>
+<td><code>true</code>, <code>false</code></td>
+<td>Whether players may also choose single weapons for a match, besides the presets</td>
+</tr>
+<tr>
+<td><code>weapons.presets</code></td>
+<td>see the file</td>
+<td>1 to 12 presets of weapons, each with a <code>name</code> and <code>weapons</code>: <code>all</code>, or a list. The first one is used until somebody chooses</td>
+</tr>
+<tr>
+<td><code>admin.email</code>, <code>admin.password</code></td>
+<td>none</td>
+<td>Switch the <a href="../administration/">panel</a> on</td>
+</tr>
+<tr>
+<td><code>admin.https</code></td>
+<td><code>false</code>, <code>true</code></td>
+<td>The panel is only reached through HTTPS. Not needed if the section <code>https</code> is on</td>
+</tr>
+<tr>
+<td><code>https</code></td>
+<td>off</td>
+<td>The server encrypts connections itself: see <a href="../https/">HTTPS</a></td>
+</tr>
+</tbody>
+</table>
+<p>The panel replaces the file when it saves, so the server must be able to write into its folder.</p>
+<h3 id="change-serveryaml-with-docker">Change server.yaml with Docker<a class="headerlink" href="#change-serveryaml-with-docker" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>cp<span class="w"> </span>game:/data/config/server.yaml<span class="w"> </span>.
+<span class="c1"># Change it, then put it back. In this way it stays readable for the server only.</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>game<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'cat &gt; /data/config/server.yaml'</span><span class="w"> </span>&lt;<span class="w"> </span>server.yaml
+docker<span class="w"> </span>compose<span class="w"> </span>restart<span class="w"> </span>game
+rm<span class="w"> </span>server.yaml<span class="w"> </span><span class="c1"># it contains the password of the panel</span>
+</code></pre></div>
+<h2 id="serverenv-and-env">server.env and .env<a class="headerlink" href="#serverenv-and-env" title="Permanent link">&para;</a></h2>
+<p>Only secrets: <code>server.env</code> for deb, rpm and tar, <code>.env</code> beside <code>compose.yaml</code> for Docker.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATABASE_PASSWORD</code>, <code>DATABASE_PASSWORD_BEFORE</code></td>
+<td><a href="../database/#the-password">The password</a> of the file with the accounts, and the one from before to change it. Without it the server makes one</td>
+</tr>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td><a href="../database/#postgresql">PostgreSQL</a> instead of the file</td>
+</tr>
+</tbody>
+</table>
+<p>An environment variable counts more than <code>server.yaml</code>, for those who start the server in their own way: <code>HOST</code>, <code>PORT</code>, <code>ADMIN_HOST</code>, <code>ADMIN_PORT</code>, <code>TZ</code> and <code>GATEWAYS</code>, which is added to <code>server.gateways</code>.</p>
+<h2 id="change-the-ports-of-docker">Change the ports of Docker<a class="headerlink" href="#change-the-ports-of-docker" title="Permanent link">&para;</a></h2>
+<p>The addresses and ports are in <code>compose.yaml</code>: <code>127.0.0.1:8080</code> for the game and <code>127.0.0.1:8081</code> for the panel. Do not change that file, which an update replaces, but put your <code>ports</code> into <code>compose.override.yaml</code> as above.</p>
+<h2 id="behind-a-web-server-of-your-own">Behind a web server of your own<a class="headerlink" href="#behind-a-web-server-of-your-own" title="Permanent link">&para;</a></h2>
+<p>The web server must pass on the original <code>Host</code>, <code>X-Forwarded-Proto</code>, <code>X-Forwarded-For</code> and WebSocket connections. Name the address from which it connects, such as <code>127.0.0.1</code>, in <code>server.gateways</code> of <code>server.yaml</code>. Only then the server believes these headers. Without it, sign-in cookies are not marked as only for HTTPS, and all players share one limit for requests.</p>
+<p>One address may also open or enter rooms, and try passwords or PINs, only once a second after the first dozen. This needs <code>server.gateways</code>, or everybody behind your web server counts as one.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Caddy</label><label for="__tabbed_2_2">nginx</label><label for="__tabbed_2_3">Traefik</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>toys.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="k">map</span><span class="w"> </span><span class="nv">$http_upgrade</span><span class="w"> </span><span class="nv">$connection_header</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kn">default</span><span class="w"> </span><span class="s">upgrade</span><span class="p">;</span><span class="w"> </span><span class="kn">''</span><span class="w"> </span><span class="s">close</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kn">listen</span><span class="w"> </span><span class="mi">443</span><span class="w"> </span><span class="s">ssl</span><span class="p">;</span>
+<span class="w">  </span><span class="kn">server_name</span><span class="w"> </span><span class="s">toys.example.com</span><span class="p">;</span>
+<span class="w">  </span><span class="c1"># ssl_certificate ...</span>
+<span class="w">  </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://127.0.0.1:8080</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">proxy_http_version</span><span class="w"> </span><span class="mi">1</span><span class="s">.1</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$http_host</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Upgrade</span><span class="w"> </span><span class="nv">$http_upgrade</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Connection</span><span class="w"> </span><span class="nv">$connection_header</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-For</span><span class="w"> </span><span class="nv">$remote_addr</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-Proto</span><span class="w"> </span><span class="s">https</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">proxy_read_timeout</span><span class="w"> </span><span class="s">1h</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Nothing special: a router for the name and a service with <code>http://...:8080</code>.</p>
+</div>
+</div>
+</div>
+<p>With Docker and a web server on the computer itself, the connection comes from the gateway of the Docker network. <code>docker network inspect splashyard_default</code> tells its address.</p>
+<h2 id="installing-the-game-and-playing-offline">Installing the game, and playing offline<a class="headerlink" href="#installing-the-game-and-playing-offline" title="Permanent link">&para;</a></h2>
+<p>Browsers allow this only on addresses they trust. Nothing has to be switched on.</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A real domain with HTTPS</td>
+<td>Can be installed, and playing alone works offline</td>
+</tr>
+<tr>
+<td><code>http://localhost</code></td>
+<td>The same, on this computer</td>
+</tr>
+<tr>
+<td>A home name or address with the <a href="../https/#trust-a-certificate-of-your-own">certificate of your own</a></td>
+<td>Only on devices that trust the certificate. Not tried on real devices yet</td>
+</tr>
+<tr>
+<td><code>http://192.168.1.20:8080</code></td>
+<td>A normal website; everything else works</td>
+</tr>
+</tbody>
+</table>
+<p>After an update, players get the new version the next time they open the game with a connection. A proxy in front must not store <code>/</code> or <code>/sw.js</code> for longer than their <code>Cache-Control</code> says.</p>
+<h2 id="what-the-settings-cannot-do">What the settings cannot do<a class="headerlink" href="#what-the-settings-cannot-do" title="Permanent link">&para;</a></h2>
+<ul>
+<li>With <code>guests: all</code>, the default, a child can sign out to avoid all parental controls. With <code>alone</code>, a child can still play alone that way, without a time limit. Only <code>none</code> prevents both.</li>
+<li>With HTTPS, the game can also be played alone without a connection. The server cannot check anything then, so <code>guests: none</code> and the daily playing time do not apply. Such matches bring no points.</li>
+<li>Where regular accounts are allowed and sign-up is open, a child can also create one.</li>
+<li>Playing alone happens completely in the browser. Somebody with technical knowledge can get around <code>none</code> there, but not into rooms.</li>
+</ul>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<p>One address can send 20 requests per second to the game server and keep 24 connections. More are refused. This stops simple floods, not a determined attack; on the internet, a service in front of your server would have to do that.</p>
+<h2 id="metrics-for-prometheus">Metrics for Prometheus<a class="headerlink" href="#metrics-for-prometheus" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nt">metrics</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">token</span><span class="p">:</span><span class="w"> </span><span class="s">"a</span><span class="nv"> </span><span class="s">long</span><span class="nv"> </span><span class="s">secret</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">your</span><span class="nv"> </span><span class="s">own"</span>
+</code></pre></div>
+<p>The server then answers at <code>/multiplayer/api/metrics</code> with the version, whether the accounts can be reached, the numbers of rooms, connected players, accounts and players of accounts, and its own memory and start time. There are no names and no addresses. The numbers from the accounts are counted at most every 10 seconds.</p>
+<p><strong>Without a token, anyone who can reach the game can read them.</strong> The <a href="../administration/">panel</a> switches the metrics on and off and sets the token, too, at once. After a change by hand, restart the server.</p>
+<p>In the settings of Prometheus, for a game at <code>http://192.168.1.20:8080</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">scrape_configs</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">job_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">game</span>
+<span class="w">    </span><span class="nt">metrics_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/multiplayer/api/metrics</span>
+<span class="w">    </span><span class="nt">authorization</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">credentials</span><span class="p">:</span><span class="w"> </span><span class="s">"a</span><span class="nv"> </span><span class="s">long</span><span class="nv"> </span><span class="s">secret</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">your</span><span class="nv"> </span><span class="s">own"</span>
+<span class="w">    </span><span class="nt">static_configs</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"192.168.1.20:8080"</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>With HTTPS, add <code>scheme: https</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Install">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Install
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../https/" class="md-footer__link md-footer__link--next" aria-label="Next: HTTPS">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                HTTPS
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

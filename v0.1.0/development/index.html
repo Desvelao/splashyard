@@ -1,0 +1,1434 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A colourful, child-friendly first-person splash game in the browser">
+      
+      
+      
+        <link rel="canonical" href="https://desvelao.github.io/splashyard/v0.1.0/development/">
+      
+      
+        <link rel="prev" href="../from-sources/">
+      
+      
+        <link rel="next" href="../architecture/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Development - Splashyard</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#development" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Splashyard" class="md-header__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Splashyard
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Development
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Splashyard" class="md-nav__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Splashyard
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings of the server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../https/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The accounts and their password
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the server keeps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update, uninstall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Play
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play together
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accounts and progress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run from the sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#texts-and-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Texts and languages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#url-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#things-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Things to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#texts-and-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Texts and languages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#url-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#things-to-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Things to know
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h1>
+<p>Everything runs in Docker. Do not run <code>npm</code> on the host. How to run the game from the sources is described <a href="../from-sources/">here</a>.</p>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start website and game server</td>
+<td><code>docker compose up</code> (add <code>-d</code> for the background)</td>
+</tr>
+<tr>
+<td>Start only the website, to play alone</td>
+<td><code>docker compose up app</code></td>
+</tr>
+<tr>
+<td>Stop it</td>
+<td><code>docker compose down</code></td>
+</tr>
+<tr>
+<td>Install dependencies after <code>package.json</code> changes</td>
+<td><code>docker compose run --rm app npm install</code></td>
+</tr>
+<tr>
+<td>Add a dependency</td>
+<td><code>docker compose run --rm app npm install &lt;package&gt;</code></td>
+</tr>
+<tr>
+<td>Check types</td>
+<td><code>docker compose run --rm app npm run typecheck</code></td>
+</tr>
+<tr>
+<td>Run all unit tests, with a database</td>
+<td><code>docker compose run --rm test</code></td>
+</tr>
+<tr>
+<td>Run unit tests without a database</td>
+<td><code>docker compose run --rm app npm test</code></td>
+</tr>
+<tr>
+<td>Run browser tests</td>
+<td><code>docker compose run --rm e2e</code></td>
+</tr>
+<tr>
+<td>Build for production into <code>dist/</code> and <code>dist-server/</code></td>
+<td><code>docker compose run --rm app npm run build</code></td>
+</tr>
+</tbody>
+</table>
+<p>The game is at <a href="http://localhost:5173">http://localhost:5173</a> and reloads when a source file changes. The game server restarts then, too, which ends all rooms. After installing or adding a dependency, run <code>docker compose restart app server</code>.</p>
+<p>The image already contains the dependencies, so a fresh clone needs no install step.</p>
+<p>The development version reads <code>config/server.yaml</code>, too; restart it with <code>docker compose restart server</code> after changing the file by hand. Its panel is at <a href="http://localhost:5174/manage/">http://localhost:5174/manage/</a> once the file has an <code>admin</code> part. Its accounts are in the volume <code>data</code>, with the password in <code>config/database-dev.password</code>; <strong><code>docker compose down -v</code> deletes them</strong>.</p>
+<p>Changes to the tables are listed in <code>server/accounts/migrations.ts</code>, once for each database, and run when the server starts. Never edit one that has been released; add another one, to both lists.</p>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Unit tests</strong> (<code>tests/</code>, Vitest) run the game rules and the real physics engine in Node, without a browser: movement, jumping, collisions, camera limits, projectiles, firing modes, ammunition, reloading, weapon switching, area splashes, targets, bots, scoring, results, settings, animation, and whole matches of every game on every map. They also check each map: spawn points, bot paths, areas, and that nothing overlaps.</li>
+<li><strong>Network tests</strong> (<code>tests/net/</code>) connect the browser part and the server part of the game: first through a pretended connection with delays, then through a real server. They also send nonsense, floods and cheating attempts.</li>
+<li><strong>Account tests</strong> (<code>tests/accounts/</code>, <code>tests/net/accounts.test.ts</code>) check signing in, the parents' settings, progress and room permissions. The rules run three times: in memory, in a file (SQLite) and in PostgreSQL. So do those of the panel, but not in memory. <code>docker compose run --rm test</code> brings a database for this that keeps nothing.</li>
+<li><strong>Tests without nginx</strong> (<code>tests/net/front.test.ts</code>, <code>tests/net/tls.test.ts</code>) check what an installed game does itself: the website, limits, and HTTPS.</li>
+<li><strong>The name</strong> (<code>tests/separation.test.ts</code>) may only be in <code>app.json</code>.</li>
+<li><strong>Browser tests</strong> (<code>e2e/</code>, Playwright) play the game in headless browsers, mostly Chromium. The gameplay tests fail on any console error or warning. They start the development server if it is not running. They create accounts there and delete them again; user names begin with <code>e2e_</code>. They expect the default settings of the server, so check <code>config/server.yaml</code> if they fail. The first run downloads a large image.</li>
+<li>A full run of the browser tests takes several minutes. For part of it, use for example <code>docker compose run --rm e2e npx playwright test modes</code>. Two parts can run at the same time, but not more: without a graphics card the game becomes too slow, and tests fail. Use another folder for each, such as <code>--output=test-results/b</code>. Do not edit source files during a run: the page reloads and tests fail.</li>
+<li>Browser tests overwrite the pictures in <code>docs/screenshots/</code> and <code>docs/style-preview/</code>. Look at them after visual changes: a passing test does not mean that it looks right. Git ignores them, except <code>bots.png</code> and <code>readme-*.png</code>, which the README and the documentation show: commit a new one only on purpose. No test takes the <code>readme-*.png</code> again, so replace them by hand after visual changes.</li>
+<li>The player's settings are stored in the browser under <code>splashyard-settings</code>. Browser tests start without them.</li>
+<li>
+<p>In development, <code>window.__game</code> gives access to the running game, which the browser tests use. It does not exist in production builds.</p>
+</li>
+<li>
+<p><code>e2e/browsers.spec.ts</code> also runs in WebKit, the engine of Safari, where it plays by touch. Firefox cannot draw in 3D in the test container, so it is skipped and has to be checked by hand.</p>
+</li>
+<li><code>e2e/pwa.spec.ts</code> builds the game and serves it itself, because the development server has no service worker.</li>
+<li><code>e2e/controller.spec.ts</code> pretends to be a controller by replacing <code>navigator.getGamepads</code>.</li>
+<li><code>e2e/accessibility.spec.ts</code> goes through the menus with the keyboard only and checks every screen with <a href="https://github.com/dequelabs/axe-core">axe</a>. It also tries the options of "Easier to play". It cannot replace trying a screen reader.</li>
+<li><code>e2e/touch.spec.ts</code> pretends to be a phone and a tablet with several fingers.</li>
+</ul>
+<p>Headless tests cannot judge the feel of mouse and controller, sound quality or real frame rate. Check those by playing, also on real phones and tablets.</p>
+<h2 id="texts-and-languages">Texts and languages<a class="headerlink" href="#texts-and-languages" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A new text:</strong> write it in English inside <code>t('...')</code>, with values as <code>{name}</code>, and add it to <code>src/i18n/es.ts</code>. The type check fails if it is missing there. For names and descriptions in data, use <code>tText</code> where they are shown; a unit test finds those without a translation, and messages of the server, too.</li>
+<li><strong>One English word with two meanings</strong> gets a remark that nobody sees, such as <code>Back|worn</code>.</li>
+<li><strong>A new language:</strong> copy <code>es.ts</code>, use <code>Translation</code> as its type, and add it to <code>LANGUAGES</code> and <code>LOADERS</code> in <code>language.ts</code>. Add it to the test for the largest text in <code>e2e/accessibility.spec.ts</code>, because long words are the usual problem.</li>
+<li>The administration panel and this documentation are only in English.</li>
+</ul>
+<h2 id="url-options">URL options<a class="headerlink" href="#url-options" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/?style=cel</code>, <code>/?style=toy</code></td>
+<td>Play in the given style, whatever the settings say</td>
+</tr>
+<tr>
+<td><code>/?map=playground</code>, <code>backyard</code>, <code>candy-world</code>, <code>water-park</code>, <code>toy-store</code>, <code>pirate-island</code>, <code>toy-castle</code> or <code>space-station</code></td>
+<td>Map selected at the start</td>
+</tr>
+<tr>
+<td><code>/?mode=splash-battle</code>, <code>team-splash</code>, <code>territory-control</code>, <code>golden-duck</code>, <code>capture-the-flag</code>, <code>balloon-hunt</code>, <code>last-one-dry</code> or <code>practice</code></td>
+<td>Game selected at the start</td>
+</tr>
+<tr>
+<td><code>/?bots=0</code> to <code>/?bots=7</code></td>
+<td>Number of bots at the start, whatever the settings say</td>
+</tr>
+<tr>
+<td><code>/?weapons=Only%20water</code></td>
+<td>Preset of weapons at the start, by its name</td>
+</tr>
+<tr>
+<td><code>/?level=peaceful</code>, <code>easy</code>, <code>normal</code>, <code>hard</code> or <code>expert</code></td>
+<td>Level of the bots at the start, whatever the settings say</td>
+</tr>
+<tr>
+<td><code>/?zones=1</code>, <code>/?zones=0</code></td>
+<td>Whether it counts where a hit lands, whatever the settings say</td>
+</tr>
+<tr>
+<td><code>/?minutes=2</code></td>
+<td>Length of a match, from 0.1 to 60</td>
+</tr>
+<tr>
+<td><code>/?lag=100</code></td>
+<td>Pretends a slow connection: milliseconds each way, only in development</td>
+</tr>
+<tr>
+<td><code>/?preview&amp;style=cel</code></td>
+<td>Small static scene for comparing styles</td>
+</tr>
+</tbody>
+</table>
+<p>Options can be combined: <code>/?map=backyard&amp;mode=team-splash&amp;bots=3&amp;minutes=2</code>.</p>
+<h2 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serve it at <a href="http://localhost:8000">http://localhost:8000</a>, reloading on changes</td>
+<td><code>docker compose up docs</code></td>
+</tr>
+<tr>
+<td>Build it, with an error for every broken link</td>
+<td><code>docker compose run --rm --no-deps docs mkdocs build --strict</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The pages are the files in <code>docs/</code>. <code>mkdocs.yml</code> has the menu: add new pages there. It also lists which pictures of the browser tests are part of the site.</li>
+<li>Write <code>@APP_NAME@</code>, <code>@APP_ID@</code>, <code>@REPOSITORY@</code> and <code>@DOCS@</code> in place of the name of the game and its addresses. <code>infrastructure/docs/hooks.py</code> fills them in from <code>app.json</code>.</li>
+<li><strong>README.md is generated.</strong> Change <code>infrastructure/packages/readme.template.md</code> instead, then <code>docker compose run --rm --no-deps app npm run readme</code>.</li>
+</ul>
+<h2 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h2>
+<p>Move what is under "Unreleased" in <code>CHANGELOG.md</code> below the new version. The game shows the version of the tag, or that of <code>package.json</code> otherwise. The build fails if the files for browsers grow beyond <code>infrastructure/budget.mjs</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make tar, deb and rpm in <code>release/</code></td>
+<td><code>docker build --target packages --build-arg VERSION=0.1.0 --output release .</code></td>
+</tr>
+<tr>
+<td>Try them in clean systems</td>
+<td><code>infrastructure/packages/test-install.sh</code></td>
+</tr>
+<tr>
+<td>Make the image</td>
+<td><code>docker build --target release --build-arg VERSION=0.1.0 -t game .</code></td>
+</tr>
+<tr>
+<td>Browser test against that image</td>
+<td><code>docker compose --profile release up -d --build --wait release</code>, then <code>BASE_URL=http://releaseserver:8080 docker compose run --rm --no-deps e2e npx playwright test browsers</code>, then <code>docker compose --profile release rm -sf release</code></td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>browsers</code> works there: the other browser tests need <code>window.__game</code>.</p>
+<p><strong>To release</strong>, push a tag such as <code>v0.1.0</code>. <code>.github/workflows/release.yml</code> runs all checks, tries the packages, publishes the image to the <code>registry</code> in <code>app.json</code>, which has to be <code>ghcr.io/</code> and the owner of the repository on GitHub in small letters, and makes the release with all files: tar, deb, rpm, <code>compose.yaml</code> and <code>SHA256SUMS</code>. Then it publishes the documentation. A tag such as <code>v0.1.0-rc.1</code> makes a pre-release and leaves <code>latest</code> alone, both the image and the documentation. After the first one, make the image public in its settings on GitHub.</p>
+<p><strong>The documentation of a release</strong> goes into a folder of its own in the branch <code>gh-pages</code>, such as <code>v0.1.0/</code>. <code>latest/</code> is that of the last full release, and the address without a folder leads there. After the first release, choose <strong>Settings</strong> &gt; <strong>Pages</strong> &gt; <strong>Deploy from a branch</strong>, <code>gh-pages</code> and <code>/ (root)</code> on GitHub, and tick <strong>Enforce HTTPS</strong>.</p>
+<p><strong>To rename the game</strong>, change <code>id</code>, <code>name</code>, <code>repository</code>, <code>registry</code> and <code>docs</code> in <code>app.json</code>, then <code>docker compose run --rm --no-deps app npm run readme</code>. A new <code>id</code> also signs everybody out and forgets the settings in their browsers, and packages of the former name are not replaced by the new ones.</p>
+<p><code>infrastructure/packages/node.env</code> has the version of Node.js that the packages bring along, with its checksums.</p>
+<h2 id="things-to-know">Things to know<a class="headerlink" href="#things-to-know" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Service worker.</strong> Only production builds have one. If an old version seems to stick at <a href="http://localhost:8080">http://localhost:8080</a>, close all its tabs, or remove it in the browser's developer tools under Application.</li>
+<li><strong>Icons.</strong> <code>public/icon.svg</code> is the original. The PNG files are pictures of it: rounded at 192 and 512 pixels, square at 180 for Apple, and square with a wider border as <code>maskable</code>.</li>
+<li><strong><code>node_modules</code></strong> lives in a Docker volume. Docker also creates an empty <code>node_modules</code> folder in the project, which may belong to root. It is ignored by git and can stay. Editors on the host cannot resolve library types; use the type check command instead.</li>
+<li><strong>User ID.</strong> The containers run as user 1000, the usual first user on Linux. If yours is another one (see <code>id</code>), run <code>export APP_UID=$(id -u) APP_GID=$(id -g)</code> and build again. Otherwise commands that write files fail with a permission error.</li>
+<li><strong>Playwright version.</strong> The image tag in <code>compose.yaml</code> must match <code>@playwright/test</code> in <code>package.json</code>.</li>
+<li><strong>Broken or outdated dependencies.</strong> Start over with <code>docker compose down</code>, <code>docker volume rm &lt;folder&gt;_node_modules</code>, with the name of this folder, and <code>docker compose up --build</code>. Do not use <code>down -v</code>: it also deletes all accounts.</li>
+<li><strong>Port in use.</strong> Give other <code>ports</code> for <code>app</code> or <code>server</code> in <code>compose.override.yaml</code>, with <code>!override</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../from-sources/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Run from the sources">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Run from the sources
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../architecture/" class="md-footer__link md-footer__link--next" aria-label="Next: Architecture">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Architecture
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

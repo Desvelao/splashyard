@@ -1,0 +1,1346 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A colourful, child-friendly first-person splash game in the browser">
+      
+      
+      
+        <link rel="canonical" href="https://desvelao.github.io/splashyard/v0.1.0/architecture/">
+      
+      
+        <link rel="prev" href="../development/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Architecture - Splashyard</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Splashyard" class="md-header__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Splashyard
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Splashyard" class="md-nav__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Splashyard
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings of the server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../https/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The accounts and their password
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the server keeps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update, uninstall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Play
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play together
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accounts and progress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run from the sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Folders
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-of-the-game-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security of the game server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extending-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extending the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Folders
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-of-the-game-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security of the game server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extending-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extending the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
+<p>Splashyard is a static browser app: TypeScript (strict), <a href="https://playcanvas.com">PlayCanvas</a> for rendering, <a href="https://rapier.rs">Rapier</a> for physics, and Vite for building. For matches with several people and for accounts there is a game server on Node.js with <a href="https://colyseus.io">Colyseus</a>, which keeps the accounts in an encrypted file (SQLite) or in PostgreSQL; playing alone does not need it. All models are simple shapes and all sounds are synthesized, so there are no asset files.</p>
+<h2 id="folders">Folders<a class="headerlink" href="#folders" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Folder in <code>src/</code></th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.ts</code>, <code>start.ts</code></td>
+<td>The first is tiny and shows progress and problems; the second starts the engine and the game</td>
+</tr>
+<tr>
+<td><code>net/</code></td>
+<td>Playing together: messages, connection, and the match as the browser sees it</td>
+</tr>
+<tr>
+<td><code>account/</code></td>
+<td>The account in use, as the browser sees it, and reports about matches of a single player</td>
+</tr>
+<tr>
+<td><code>progress/</code></td>
+<td>Points, levels, stickers, and what they unlock. Used by the browser and the server</td>
+</tr>
+<tr>
+<td><code>game/</code></td>
+<td><code>GameWorld</code> holds all rules and state of a match; <code>Session</code> shows one; <code>Game</code> switches between sessions and connects them to the browser; <code>Feedback</code> turns events into sound and effects; also competitors, match clock, results, settings</td>
+</tr>
+<tr>
+<td><code>game-modes/</code></td>
+<td>One class per game mode, and their settings in <code>modes.ts</code></td>
+</tr>
+<tr>
+<td><code>territory/</code></td>
+<td>Painted tiles and zones, and their view</td>
+</tr>
+<tr>
+<td><code>items/</code></td>
+<td>Flags and the golden duck: where they are, who has them, where to go, and their view</td>
+</tr>
+<tr>
+<td><code>ring/</code></td>
+<td>The dry circle of Last One Dry, and its view</td>
+</tr>
+<tr>
+<td><code>i18n/</code></td>
+<td>The languages: looking up texts, translated names, and one file per language</td>
+</tr>
+<tr>
+<td><code>settings/</code></td>
+<td>The player's choices, stored in the browser, and the graphics levels</td>
+</tr>
+<tr>
+<td><code>characters/</code></td>
+<td>What a character can wear, and its animation as pure calculations</td>
+</tr>
+<tr>
+<td><code>input/</code></td>
+<td>Keyboard and mouse with pointer lock, controllers, touch controls, and which key does what</td>
+</tr>
+<tr>
+<td><code>physics/</code></td>
+<td>The only code that uses Rapier</td>
+</tr>
+<tr>
+<td><code>player/</code></td>
+<td>Movement, camera and the controller that joins them</td>
+</tr>
+<tr>
+<td><code>combat/</code></td>
+<td>What a landed shot does to the things it reaches</td>
+</tr>
+<tr>
+<td><code>weapons/</code></td>
+<td>Weapon rules, switching, aiming and projectiles; one config per weapon in <code>weapons/weapons/</code></td>
+</tr>
+<tr>
+<td><code>bots/</code></td>
+<td>Bot behaviour and settings, paths between waypoints, and their view</td>
+</tr>
+<tr>
+<td><code>targets/</code></td>
+<td>Target rules and settings, and their view</td>
+</tr>
+<tr>
+<td><code>maps/</code></td>
+<td>Map format, loader and spawn points; one data file per map in <code>maps/maps/</code></td>
+</tr>
+<tr>
+<td><code>effects/</code></td>
+<td>Particles, confetti, paint spots, fallen darts, and drawing of all blobs</td>
+</tr>
+<tr>
+<td><code>sky/</code></td>
+<td>Sky, sun and clouds</td>
+</tr>
+<tr>
+<td><code>pwa/</code></td>
+<td>Installing the game, and <code>sw.js</code>, which keeps it in the browser for playing offline</td>
+</tr>
+<tr>
+<td><code>style/</code></td>
+<td>Everything that decides how the game looks</td>
+</tr>
+<tr>
+<td><code>models/</code></td>
+<td>Toys and weapons built from style shapes; characters in <code>models/figures/</code></td>
+</tr>
+<tr>
+<td><code>audio/</code></td>
+<td>Synthesized effects (<code>sounds.ts</code>) and nature sounds (<code>ambience.ts</code>), and their volumes</td>
+</tr>
+<tr>
+<td><code>ui/</code></td>
+<td>Menu and HUD, as HTML over the canvas</td>
+</tr>
+<tr>
+<td><code>preview/</code></td>
+<td>Style comparison scene</td>
+</tr>
+<tr>
+<td><code>utils/</code></td>
+<td>Maths and object pool</td>
+</tr>
+</tbody>
+</table>
+<p>The game server is in <code>server/</code>: <code>ArenaRoom</code> manages people and messages, <code>OnlineMatch</code> runs a match, <code>InputQueue</code> limits input, and <code>validation.ts</code> checks everything that arrives. <code>config.ts</code> reads and saves the settings of the server, <code>config/server.yaml</code>. In <code>server/accounts/</code>, <code>Accounts</code> holds all rules, <code>api.ts</code> translates between them and HTTP, and <code>SqliteStore</code>, <code>PgStore</code> or <code>MemoryStore</code> keep the data; <code>backups.ts</code> saves the file of SQLite every day. <code>server/admin/</code> is the administration panel; <code>manage.ts</code> has its forms. <code>front.ts</code> serves the website and <code>tls.ts</code> does HTTPS where no web server is in front. <code>deploy/</code> has the settings of the web servers and the backup script for PostgreSQL. <code>infrastructure/</code> makes the packages and the documentation.</p>
+<p><code>net/</code>, <code>account/</code>, <code>progress/</code>, <code>pwa/</code>, <code>physics/</code>, <code>combat/</code>, <code>targets/</code>, <code>bots/</code>, <code>territory/</code> and <code>style/</code> were added to the structure first planned.</p>
+<h2 id="main-decisions">Main decisions<a class="headerlink" href="#main-decisions" title="Permanent link">&para;</a></h2>
+<p><strong>Rules are separate from rendering.</strong> <code>GameWorld</code> and everything in it run without PlayCanvas, sound or a browser, so tests play whole matches in Node. It reports what happens through <code>GameEvents</code>, which <code>Feedback</code> shows. Views such as <code>BotView</code>, <code>TargetView</code> and <code>BlobRenderer</code> draw the state but never change it.</p>
+<p><strong>English is the key for all other languages.</strong> The code and the data contain English texts. <code>t('Play again')</code> looks up a text of the code, and <code>tText(name)</code> one from data or from the server; both happen where it is shown. So the server, the protocol, the accounts and the administration panel know nothing about languages. <code>main.ts</code> loads the language before the rest, because many texts are looked up only once; changing the language loads the page again.</p>
+<p><strong>Game modes are independent.</strong> The player and the bots are <code>Competitor</code>s. A <code>GameMode</code> hears only that one competitor soaked another, that a target went down, or that paint landed, and decides about points, ranking and what bots should aim for. It knows nothing about the player, weapons, bots or physics. The world reads settings such as <code>teams</code> or <code>territory</code> from the mode's config and never asks which mode is running.</p>
+<p><strong>The server decides.</strong> <code>OnlineMatch</code> runs the same <code>GameWorld</code> as a match alone. Browsers send only pressed keys and the view direction, 60 frames of input per second. Positions, hits, ammunition and points are calculated on the server and sent back 20 times per second. <code>net/protocol.ts</code> describes every message.</p>
+<p><strong>No waiting for the server.</strong> <code>NetWorld</code> calculates your own movement and shots at once, with the same <code>PlayerSim</code> that the server uses. Each input frame has a number, which also seeds the spread of shots, so both sides get the same result. If the server's result for a frame differs, the browser goes back to it, repeats all newer input and hides the jump by moving the view gradually. Others are shown 0.1 seconds in the past, between two known positions.</p>
+<p><strong>Snapshots instead of Colyseus state.</strong> Colyseus provides rooms, connections and reconnecting. Its automatic state synchronization is not used: a snapshot contains everything about one moment, including which input the server has used, and correcting the prediction needs exactly that.</p>
+<p><strong>The game does not wait for accounts.</strong> <code>Account</code> loads in the background, and <code>SoloReport</code> sends news about a match in order without holding it up. If the server or the database is gone, playing alone goes on and simply does not count.</p>
+<p><strong>Unlocks are calculated, not stored.</strong> Only totals are stored. Levels, stickers and unlocked things follow from them in <code>progress/</code>, so the browser and the server always agree, and new rewards also work for old profiles. The server replaces everything that has not been earned.</p>
+<p><strong>Tickets connect accounts and rooms.</strong> The parents' settings are checked in one place, when the browser asks for a ticket. A ticket works once, for 30 seconds. Rooms take name and look from the profile behind it, and never see user names or cookies.</p>
+<p><strong>The menu does not wait for the engines.</strong> The browser first gets <code>main.ts</code> (2 kB), then the game with the 3D engine (650 kB compressed), and the physics engine (1.6 MB compressed) while the menu is already there. <code>PhysicsWorld</code> loads it on demand; nothing else may import it.</p>
+<p><strong>The game is stored for playing offline.</strong> The build puts <code>pwa/sw.js</code> at <code>/sw.js</code> and fills in the list of files; see <code>vite.config.ts</code>. The page comes from the network if possible, so everybody has the newest version, and from the store after four seconds or an error. Page and files are stored together and only when a version is installed, so they always fit. A new version waits until the game is closed everywhere, because open tabs may still need old files. <code>/multiplayer/</code> never goes through it. Browsers without it, or without HTTPS, show a normal website.</p>
+<p><strong>Playing means that the input is active.</strong> <code>InputManager.begin()</code> and <code>release()</code> are the only way in and out. With a mouse that is the browser's pointer lock, with touch or a controller just a flag, because browsers only give the mouse away after a click. A stick gives the same eight directions as the keys, so the messages to the server and the prediction are the same for everybody.</p>
+<p><strong>Keys are looked up, never written down.</strong> <code>input/bindings.ts</code> lists the actions with their default keys and buttons, and has the rules for changing them. The player's choices are part of the settings. Everything that explains the controls asks <code>ControlLabels</code>, which knows the device in use and the names of the keys.</p>
+<p><strong>A controller moves the browser's focus.</strong> Browsers have no events for controllers, so <code>InputManager.poll()</code> asks for every picture. <code>MenuNavigator</code> then moves the normal focus to the nearest button and clicks it. New screens need nothing for this, as long as they use <code>button</code> and <code>input</code>. <code>aimHelp.ts</code> only changes how fast the stick turns the view, so the server needs to know nothing about it.</p>
+<p><strong>Every new screen says where it is.</strong> <code>Menu.open()</code> moves the focus to the title of the screen, and on the way back to the button that led away from it. It does nothing if the screen is already shown, because room updates open it again and again. Screens that change their own contents, such as <code>AccountScreens</code>, call <code>focusHeading</code> themselves. Texts that change on their own have <code>role="status"</code> and are set with <code>setText</code>, so that screen readers do not repeat them. Locked cards are <code>aria-disabled</code> instead of <code>disabled</code>: they can be reached, but choosing them only shows the reason.</p>
+<p><strong>Help is part of the normal game.</strong> The options of <code>EasierScreen</code> are ordinary settings. <code>Game</code> puts those about the look on <code>&lt;html&gt;</code>, as the variable <code>--text-size</code> and the classes <code>calm</code>, <code>bigger-text</code> and <code>long-messages</code>, and <code>ui.css</code> does the rest. <code>in-match</code> limits the text size where the HUD has less room. <code>followCalm</code> asks the system as long as the player has not chosen. <code>TriggerLatch</code> and "Always run" change the input before it reaches the rules, so they work with every device, and the server sees nothing but pressed keys.</p>
+<p><strong>The panel is a guest.</strong> <code>@colyseus/admin</code> and <code>@colyseus/monitor</code> run in the same process, because they need the rooms, but on a port of their own. They use the same database as the accounts, which <code>panelDatabase.ts</code> opens for them, and only know the tables and columns in <code>server/admin/tables.ts</code>; secrets are missing there on purpose. The administrator is created from the settings before the port opens, because the package would otherwise appoint the first visitor.</p>
+<p><strong>Our own forms stand next to it.</strong> The package can only show tables and buttons, and its editing would bypass <code>Accounts</code>. <code>/manage/</code> is therefore plain HTML made by the server, behind the package's sign-in (<code>admin.guard</code>). It has no scripts, so it needs no build. <code>html.ts</code> escapes every value. Forms are refused without a matching <code>Origin</code>.</p>
+<p><strong>One file has the settings.</strong> The page saves into <code>config/server.yaml</code> first, keeping its comments, and then gives the new settings to <code>Accounts</code>, where every request looks them up. If saving fails, nothing changes. Only the section <code>https</code> cannot be changed on the page, because a mistake there would lock out everybody. What is needed before the server starts, such as addresses and ports, is in the environment.</p>
+<p><strong>Accounts have a type of their own.</strong> The settings only decide which types can be created. All rules ask the account, never the server, so changing the settings cannot take anything away from anybody.</p>
+<p><strong>Views do not care where a match runs.</strong> <code>Session</code> and the HUD show a <code>WorldView</code>. That is either a <code>GameWorld</code> on this computer or a <code>NetWorld</code>. Bots and other players are both <code>CharacterState</code>s.</p>
+<p><strong>Sessions can be thrown away.</strong> A <code>Session</code> owns everything of one map with one mode: physics, rules, entities and buffers. Choosing another map or mode builds a new session and disposes of the old one. Maps are separate files that are downloaded when chosen. Meshes and materials belong to the style and are shared by all sessions.</p>
+<p><strong>Fixed 60 Hz simulation.</strong> <code>GameLoop</code> turns frame times into equal steps, so jumps and water arcs are the same at any frame rate. Rendering blends between the last two steps. After a stall the game slows down instead of jumping ahead.</p>
+<p>Each step runs in this order (<code>GameWorld.step</code>): player, weapon, targets, bots, projectiles, wetness, mode, physics, clock.</p>
+<p><strong>The look is replaceable.</strong> Game code asks a <code>VisualStyle</code> for shapes and semantic colours such as <code>box(size, 'toyRed')</code>, never for materials. Colliders do not depend on the style.</p>
+<p><strong>Cosmetics cannot change the game.</strong> <code>GameWorld</code> knows a competitor's colour, for the scoreboard, but not the costume. Hit shapes, size and speed come from the bot and player settings, which are the same for all characters.</p>
+<p><strong>Characters.</strong> Every costume adds parts to the same <code>Figure</code>, which has joints for limbs, head and tail. <code>poseCharacter</code> calculates all angles from time and distance walked, so tests can check that nothing jumps. The body always has the main colour, which keeps teams recognizable.</p>
+<p><strong>Items are state, modes are rules.</strong> <code>CarriedItems</code> only knows where the flags or the duck are and who has them. <code>GoldenDuck</code> and <code>CaptureTheFlag</code> decide who may take them. They ask the world who is on the map (<code>present</code>), and dropped items land on the nearest waypoint of the bots, so everybody can reach them. <code>objectiveOf</code> tells the arrow of the player and the bots the same place. Carriers cannot run; the server and the prediction in the browser both follow <code>PlayerSim.mayRun</code>.</p>
+<p><strong>Out is a state of the competitor.</strong> In a mode with <code>knockout</code>, <code>LastOneDry</code> sets <code>isOut</code> for whoever is soaked, and <code>isDecided</code> ends the match early. The world then does not bring them back: bots stay away, and people can walk but not shoot, which <code>PlayerSim</code> ensures on the server and in the browser alike. Everyone still dry gets a point when somebody goes out, so the ordinary ranking by points is the order of the finish. <code>SafeRing</code> gets its size from the clock of the match, and every snapshot has it. The rain itself is in <code>GameWorld</code>. With <code>truceTime</code>, bots go for each other one at a time and with pauses; otherwise good bots would finish a match in seconds.</p>
+<p><strong>Balloons and ducks move by the clock.</strong> Their way depends only on the time, so the server sends a target only when it is hit, goes down or comes back, and <code>NetWorld</code> moves them in between with the clock of the server. For bots, <code>findHunted</code> looks once at the start for places with a clear view of each target.</p>
+<p><strong>Data instead of code.</strong> Weapons, maps and targets are plain objects. The same map data builds both visuals and colliders.</p>
+<p><strong>Hits.</strong> Balloons, ducks, bots and the player are all <code>Hittable</code> and registered by their physics body. <code>resolveImpact</code> finds who a shot reaches, including area splashes, which walls block. If the match has <code>hitZones</code>, the power of a direct hit on a person or bot also depends on the zone. <code>zoneOf</code> in <code>combat/hitZones.ts</code> works it out from the height of the hit and how far the shot passes beside the middle of the body, so there is still one hit shape for each character. A shot with <code>burstsInAir</code> and an <code>area</code> does the same where its flight ends. Every shot has a side, and never affects its own side: a team, or a single competitor when everyone plays alone.</p>
+<p><strong>Bots.</strong> A bot walks between the map's waypoints, spawn points and zones. Links between them are found at start by checking that the way is free and has a floor; the shortest ways are worked out once. A mode can give bots a task, such as painting a tile. Bots use the same movement code as the player. They stop and show a warning before spraying, <code>maxAttackers</code> limits how many go for the player, and <code>groupRestTime</code> keeps a pause between attacks on the player. Bots splash each other without these limits. Without a task they go from point to point at random. On big maps, which have <code>meetingPoints</code>, they walk to a place farther away instead, half of the time to a meeting point, so that a few bots still find each other.</p>
+<p><strong>Levels of bots are only values.</strong> <code>BOT_CONFIGS</code> has a <code>BotConfig</code> for each level, all based on the easy one. Better bots aim ahead (<code>lead</code>), step aside and come closer while spraying (<code>strafes</code>), and go after a player (<code>pursueTime</code>), unless they carry something. <code>NavGraph.canStep</code> keeps them out of walls and holes when they leave the paths, and <code>nearestInReach</code> brings them back. <code>armBots</code> changes only fire rate, speed and spread of their weapons: browsers look up the rest by its id, so the server's bots look right without sending more.</p>
+<p><strong>Bots choose their weapons.</strong> <code>BOT_WEAPONS</code> has a gentle version of every weapon, in the same slots as the player's, and <code>BotArms</code> holds the allowed ones of one bot. <code>chooseWeapon</code> rates them by what their configs say (area, slowing, spread, reach, fire rate), not by name, so a new weapon only needs a version for bots. A little luck makes bots differ. They choose just before a warning, and when they begin to paint or to shoot at a target.</p>
+<p><strong>Allowed weapons.</strong> <code>weapons/weaponRules.ts</code> turns the presets of the server, the choice and the game's own weapon into a list of ids, in the browser and on the server alike. Players still have a slot for every weapon, so numbers in messages, models and keys never change; <code>WeaponManager</code> just refuses the others. <code>RoomInfo</code> has the rules in force, and <code>MatchInfo</code> the result. A choice that does not exist any more becomes the first preset, because the administrator can change them at any time. The browser remembers the last rules for playing offline.</p>
+<p><strong>Physics.</strong> The player is a capsule moved by Rapier's character controller. Each projectile casts a ray over the path of its step, so it cannot skip thin objects. Collision groups let water pass through invisible barriers, and let players walk through targets. While the player is on the ground no gravity is applied, because pushing into the floor makes Rapier drop whole movement steps; a test guards this.</p>
+<p><strong>Performance.</strong> Projectiles and particles come from fixed pools. Projectiles, particles and paint are drawn with instancing, and static map pieces are batched. The moving parts of all bots are merged into one dynamic batch; to hide such a part, shrink it with <code>setShown</code> instead of disabling it, which would rebuild the batch. The graphics levels in <code>settings/quality.ts</code> change resolution, shadows, particles and scenery while the game runs.</p>
+<p><strong>Interface size.</strong> <code>ui.css</code> uses rem. One rem grows with the window, so the layout is the same at every size. The text size chosen by the player multiplies it. A browser test checks seven window sizes for overlaps and hidden content.</p>
+<p><strong>Two databases, one set of rules.</strong> Whoever installs the game should need nothing else, so accounts are in one file by default. <code>Store</code> hides the difference, and the tests of accounts and of the panel run with both. A change of the tables needs an entry in both lists in <code>server/accounts/migrations.ts</code>.</p>
+<p><strong>The file is encrypted.</strong> <code>libsql</code> is SQLite with encryption (AES-256). <code>sqliteFile.ts</code> holds everything about the password: what cannot be opened is an error, never a reason for a new file. The library is compiled, so the packages bring one for each processor. It only lets go of a file once its statements are cleared from memory, which is why statements are kept and used again, and why the password is changed before the server opens the file for good. The panel gets drizzle's session for <code>better-sqlite3</code>, which has the same interface.</p>
+<p><strong>With or without a web server in front.</strong> From the sources, nginx serves the website and leads <code>/multiplayer/</code> to the game server. Installed packages have no nginx: there <code>front.ts</code> does the same, with the same headers and limits, which a test compares with <code>deploy/nginx.conf</code>. It believes <code>X-Forwarded-*</code> only from the addresses in <code>server.gateways</code> of the settings (or <code>GATEWAYS</code>); from anybody else these headers would get around the limits and the check for other websites.</p>
+<p><strong>HTTPS never fails quietly.</strong> If something is wrong with the certificate, the server does not start. A renewed one is taken without a restart, a broken one is ignored and the former stays.</p>
+<p><strong>The name is in one place.</strong> <code>app.json</code> has the name and the addresses. <code>src/app.ts</code> gives them to the code, <code>infrastructure/packages/render.mjs</code> to the packages, and <code>infrastructure/docs/hooks.py</code> to these pages. A test sees to that.</p>
+<h2 id="security-of-the-game-server">Security of the game server<a class="headerlink" href="#security-of-the-game-server" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Input is checked</strong> field by field in <code>validation.ts</code>. Unknown messages and nonsense are counted, and after ten the browser is sent away. Messages have a size limit and a rate limit.</li>
+<li><strong>Speed:</strong> one step of the server's clock pays for one frame of input. More input does not help; after a hiccup, at most half a second can be caught up.</li>
+<li><strong>Accounts:</strong> passwords and PINs are hashed with scrypt, session tokens and recovery codes with SHA-256. The session is in an <code>HttpOnly</code>, <code>SameSite=Strict</code> cookie. After four wrong tries every further one takes longer, up to 15 minutes. This is counted per account, because addresses are never stored.</li>
+<li><strong>The PIN</strong> is needed to change it or the limits, to delete something and to add a profile. The password is not enough, because children may know it.</li>
+<li><strong>Results:</strong> matches with others are counted by the server. Matches alone are reported by the browser and limited to what is possible in the time that has really passed.</li>
+<li><strong>Rooms</strong> are private. Lists of rooms and joining without a code are switched off. Codes have 64 million possibilities, and tries are limited for everybody together.</li>
+<li><strong>Other websites</strong> cannot use the server from a player's browser, because <code>origin.ts</code> compares the addresses.</li>
+<li><strong>Privacy:</strong> other players see only a short number, the player name (ready-made unless <code>custom_names</code> is on), the costume and the team. The server and the web servers log neither addresses nor codes. Requests to remove someone are only counted for the host, who does not learn who asked, and are forgotten with the room.</li>
+<li><strong>Not covered:</strong> positions of all players are sent to everybody, so a changed browser could show players behind walls or aim by itself. Encryption depends on how the game is run, see <a href="../https/">HTTPS</a>. Requests are limited per address, which does not stop a determined attack. Sign-up tells whether a user name is taken.</li>
+</ul>
+<h2 id="extending-the-game">Extending the game<a class="headerlink" href="#extending-the-game" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Weapon:</strong> add a <code>WeaponConfig</code> in <code>weapons/weapons/</code>, list it in <code>weapons/weapons/index.ts</code>, and add a model in <code>models/weapons.ts</code>. Firing mode, ammunition, flight, splash, area, bursting in the air, slowing, paint and lying around after the hit (<code>drop</code>) are settings and need no new code. Give it a <code>reloadSound</code>. It gets a plain refill movement; for one of its own, name the moving parts of the model with <code>part</code> and add a function to <code>weapons/reloadMotion.ts</code>. Build containers for liquid with <code>tank</code>: in the player's hand they show how much is left, and with several of them, the last one empties first. <code>tankColors</code> gives shots the colour of the tank they come from, if the player has the levels switched on; the setting travels with every frame of input, so the server picks the same colour. The slingshot's band and spare balls are in <code>weapons/SlingView.ts</code>, the balloons of the hand in <code>weapons/BalloonView.ts</code>.</li>
+<li><strong>Costume, hat, backpack or extra:</strong> add an entry to <code>characters/CharacterLook.ts</code> and a builder in <code>models/figures/</code>. TypeScript reports a missing builder.</li>
+<li><strong>Reward:</strong> add the thing as usual, then a line to <code>UNLOCKS</code> in <code>progress/unlocks.ts</code> with a level or a sticker. Without a line it is free for everybody. New stickers go into <code>progress/achievements.ts</code>. Never lock something that was free before.</li>
+<li><strong>Request about accounts:</strong> add it to <code>ApiCalls</code> in <code>net/accounts.ts</code>. TypeScript then asks for a route in <code>server/accounts/api.ts</code>.</li>
+<li><strong>Bot:</strong> add a character to <code>BotConfig.ts</code>. All behaviour values are there too.</li>
+<li><strong>Game mode:</strong> extend <code>SplashBattle</code> or implement <code>GameMode</code>, and add a config to <code>game-modes/modes.ts</code>. It then appears on the start screen, and with <code>online</code> also in rooms.</li>
+<li><strong>Map:</strong> add a <code>MapConfig</code> in <code>maps/maps/</code> and an entry in <code>maps/maps/index.ts</code>. It needs spawn points for both teams, five zones, a flag for each team, a place for the duck, waypoints for the bots and targets for Practice. The tests take every map in the list from <code>tests/maps/allMaps.ts</code> and check all of these. A map that is much bigger than 40 metres also needs <code>meetingPoints</code>. Its <code>lighting</code> has a mood (noon, evening, indoor, which has no sun and clouds, or space, which has stars instead), and <code>ambience</code> lists its sounds. Pools, trampolines, swings and butterflies are optional. <code>maps/pieces.ts</code> has helpers for ramps, posts, fences, trees and ground with pools; <code>halves</code> and <code>bothWays</code> add the other half of a map that is the same for both teams. Mark pieces that stand on a surface as <code>grounded</code>, so that cel outlines are visible at their base, slabs that join into one surface as <code>sharp</code>, and round things of which there are many as <code>small</code>, which gives them fewer corners.</li>
+<li><strong>Action with a key:</strong> add it to <code>KEY_ACTIONS</code>, <code>PAD_ACTIONS</code> and the defaults in <code>input/bindings.ts</code>, and use it in <code>InputManager</code> and <code>GamepadControls</code>. It then appears in the settings. Give new actions no default key that players may already use: if an important action is left without a key, <code>readBindings</code> resets all of them. Only new weapons may stay without one, because the wheel reaches them, too.</li>
+<li><strong>Target:</strong> place one in a map's <code>targets</code>. A new kind needs an entry in <code>TargetConfig.ts</code> and a look in <code>TargetView.ts</code>.</li>
+<li><strong>Style:</strong> extend <code>BaseStyle</code>, add its id to <code>STYLE_IDS</code>, register it in <code>createStyle.ts</code>, and give it a name in <code>STYLE_NAMES</code> and a label in <code>PreviewScene.ts</code>.</li>
+<li><strong>Sound:</strong> add a function to <code>SOUNDS</code> in <code>audio/sounds.ts</code> and play it by name. Nature sounds go into <code>audio/ambience.ts</code>. A browser test checks the volume of every sound.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../development/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Development">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Development
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

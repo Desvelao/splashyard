@@ -1,0 +1,1613 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A colourful, child-friendly first-person splash game in the browser">
+      
+      
+      
+        <link rel="canonical" href="https://desvelao.github.io/splashyard/v0.1.0/playing/">
+      
+      
+        <link rel="prev" href="../troubleshooting/">
+      
+      
+        <link rel="next" href="../together/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Playing - Splashyard</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#playing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Splashyard" class="md-header__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Splashyard
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Playing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Splashyard" class="md-nav__button md-logo" aria-label="Splashyard" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Splashyard
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Desvelao/splashyard" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings of the server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../https/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The accounts and their password
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What the server keeps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update, uninstall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Play
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-it-and-play-without-a-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install it, and play without a connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#levels-of-bots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels of bots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#number-of-bots-and-weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Number of bots and weapons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weapons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#easier-to-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Easier to play
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calmer-or-shorter-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calmer or shorter games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-it-yours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make it yours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual styles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Play together
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accounts and progress
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run from the sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-it-and-play-without-a-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install it, and play without a connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#levels-of-bots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels of bots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#number-of-bots-and-weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Number of bots and weapons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weapons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#easier-to-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Easier to play
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calmer-or-shorter-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calmer or shorter games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-it-yours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make it yours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual styles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="playing">Playing<a class="headerlink" href="#playing" title="Permanent link">&para;</a></h1>
+<p>Open the address of the game, click <strong>Play</strong>, choose a map and a game, and click <strong>Start</strong>. Playing alone needs no account.</p>
+<h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Keyboard and mouse</th>
+<th>Controller</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W A S D or arrow keys</td>
+<td>Left stick</td>
+<td>Move</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>Right stick</td>
+<td>Look around</td>
+</tr>
+<tr>
+<td>Left mouse button</td>
+<td>RT</td>
+<td>Use the weapon (hold, or pull back the slingshot)</td>
+</tr>
+<tr>
+<td>1 to 8, or mouse wheel</td>
+<td>LB and RB, or left and right on the D-pad</td>
+<td>Switch weapon</td>
+</tr>
+<tr>
+<td>R</td>
+<td>X</td>
+<td>Refill</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>A</td>
+<td>Jump</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>Push the left stick far</td>
+<td>Run</td>
+</tr>
+<tr>
+<td>M</td>
+<td>View</td>
+<td>Sound on or off</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Menu</td>
+<td>Pause</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Controller:</strong> connect it and press any button. It also works in all menus: move with the D-pad or the left stick, press A to choose and B to go back. Only typing, for example a room code or the PIN, needs a keyboard. The buttons are named after an Xbox controller here; the game shows the names of PlayStation and Nintendo controllers if it recognizes them. While the crosshair is near something to splash, the view turns a little more slowly. It never aims by itself, and this can be turned off.</p>
+<p><strong>Other keys and buttons:</strong> choose <strong>Settings</strong>, then <strong>Keys and buttons</strong>. Every action can have two. If a key is already used, the two actions swap. The sticks, looking around with the mouse, the wheel, Esc and the buttons in menus always stay the same.</p>
+<p>On phones and tablets, the controls appear by themselves: a stick on the left for walking (push far to run), dragging on the right to look around, and buttons for the rest. Hold the device sideways. <strong>Settings</strong> has a choice between mouse and touch.</p>
+<h2 id="language">Language<a class="headerlink" href="#language" title="Permanent link">&para;</a></h2>
+<p>The game is in English and Spanish. It begins with the language of the browser. To change it, choose <strong>Settings</strong>, then <strong>Language / Idioma</strong> at the top; the page loads again, so this is not possible during a match. Names of players and bots are translated, too: in a room, friends with different languages see different names for the same player.</p>
+<h2 id="install-it-and-play-without-a-connection">Install it, and play without a connection<a class="headerlink" href="#install-it-and-play-without-a-connection" title="Permanent link">&para;</a></h2>
+<p>If the website uses HTTPS, or runs on the same computer, the game can be installed like an app:</p>
+<ul>
+<li><strong>Chrome, Edge and Android:</strong> choose <strong>Settings</strong>, then <strong>Install the game</strong>. The button is only there if the browser offers it.</li>
+<li><strong>iPhone and iPad:</strong> in Safari, tap Share, then <strong>Add to Home Screen</strong>. The installed game has its own settings.</li>
+</ul>
+<p>After the first visit, playing alone also works without a connection, installed or not. These matches bring no points. Accounts and playing together need the connection.</p>
+<h2 id="games">Games<a class="headerlink" href="#games" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>How to win</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Splash Battle</td>
+<td>Everyone for themselves. 1 point for each opponent you soak</td>
+</tr>
+<tr>
+<td>Team Splash</td>
+<td>Blue against orange, three on each side. Soaks count for the team</td>
+</tr>
+<tr>
+<td>Territory Control</td>
+<td>Paint the five areas in your team's colour with the Paint Blaster. Each area with more than half of its tiles in your colour gives a point every second</td>
+</tr>
+<tr>
+<td>Golden Duck</td>
+<td>Everyone for themselves. Touch the golden duck to take it; every second with it gives a point. Whoever is soaked drops it</td>
+</tr>
+<tr>
+<td>Capture the Flag</td>
+<td>Blue against orange. Touch the other team's flag, bring it to your base, and get a point. A dropped flag goes home if its own team touches it, or after 15 seconds. Your own flag does not have to be at home</td>
+</tr>
+<tr>
+<td>Balloon Hunt</td>
+<td>Everyone for themselves. A balloon gives 1 point, a duck 2, and 1 more if they move. Soaking others gives no points but costs them time</td>
+</tr>
+<tr>
+<td>Last One Dry</td>
+<td>A battle royale. Everyone for themselves, usually eight in all. Whoever gets soaked is out, and it rains outside a circle that gets smaller. The last one who is dry wins</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>Balloons, ducks and bots to splash. Nobody competes against you</td>
+</tr>
+</tbody>
+</table>
+<p>Alone, a match usually lasts 5 minutes, or 3 in Last One Dry; you can <a href="#number-of-bots-and-weapons">choose another time</a>. In a room, the host chooses 3, 5 or 10 minutes, and it is 5 for every game, Last One Dry too, unless changed. Whoever carries the duck or a flag can shoot but not run. A yellow arrow under the crosshair shows the way.</p>
+<p>In <strong>Last One Dry</strong>, everybody begins far away from the others, and bots leave everybody alone for the first ten seconds. After a while the circle begins to shrink around a place that is different in every match; at the end it closes. Eight seconds in the rain soak you, but inside the circle you dry again. Alone, the match ends when you are out. With others, you can walk around and watch, but not shoot, until the next match. So does whoever joins late. It also rains slowly on players who are away or have the menu open.</p>
+<h2 id="levels-of-bots">Levels of bots<a class="headerlink" href="#levels-of-bots" title="Permanent link">&para;</a></h2>
+<p>Choose a level under <strong>Bots</strong>, below the game. It also counts for Practice, and the game remembers it.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Bots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peaceful</td>
+<td>Never go for you, but still splash each other, so a stray drop can hit you</td>
+</tr>
+<tr>
+<td>Easy</td>
+<td>Splash you now and then, one at a time. For children from 5 to 8, and what you get if you do not choose</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>Are quicker, spray longer, and two may go for you at once</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>Aim ahead of you, step aside, and follow you. Tough for adults, too</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>The same, but faster and more accurate, and they hardly ever rest</td>
+</tr>
+</tbody>
+</table>
+<p>All bots warn you before they spray; the better ones only for a moment. Points and stickers are the same on every level. In a room, the host chooses the level.</p>
+<h2 id="number-of-bots-and-weapons">Number of bots and weapons<a class="headerlink" href="#number-of-bots-and-weapons" title="Permanent link">&para;</a></h2>
+<p>The button beside <strong>Start</strong>, such as "Usual bots, Everything", opens more choices:</p>
+<ul>
+<li><strong>Number of bots:</strong> from 0 to 7. "Usual" is 3, or 5 in games with teams, and 7 in Last One Dry.</li>
+<li><strong>Weapons for everybody:</strong> a preset, or <strong>My choice</strong> to tick single weapons, unless the server does not allow that. Whoever runs the server <a href="../administration/#weapons">decides about the presets</a>. Other weapons disappear from the bar; the keys of the rest stay the same. Territory Control always has the Paint Blaster, too.</li>
+<li><strong>Time:</strong> 3, 5 or 10 minutes. "Usual" is 5, and 3 in Last One Dry.</li>
+<li><strong>Where a hit lands counts:</strong> off at first. When it is on, a direct hit on the head makes someone wetter (1.5 times), and one on arms or legs less (0.75 times). This applies to everybody, also to bots. What only splashes over from nearby, balloons and ducks stay the same. In a room, the host chooses.</li>
+</ul>
+<p>Bots follow the same choice. They swap between the allowed weapons: something precise from far away, a quick one from close by, a big splash for several opponents, snow or bubbles for somebody who runs away or carries a flag or the duck, and the Paint Blaster for painting. Their shots are slower and weaker than yours, and they swap before they warn you, never while they spray. The game remembers your choices, also for Practice, and the map and game that you chose last. Practice does not change which game <strong>Start</strong> plays.</p>
+<h2 id="maps">Maps<a class="headerlink" href="#maps" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Playground:</strong> slide tower, bridge, swings, climbing frame, tunnel and sandbox</li>
+<li><strong>Backyard:</strong> pool, treehouse, trampoline, garden furniture, shed and hedges. Bounce on the trampoline to reach the treehouse. Water slows you down</li>
+<li><strong>Candy World:</strong> chocolate river with three bridges, a cake with a wafer ramp, a gingerbread house to walk through, giant lollipops. The marshmallows are trampolines: one leads onto the cake, the other onto the roof of the house. Both halves are the same, so it is fair for teams</li>
+<li><strong>Water Park:</strong> two pools with a bridge between them, two towers with a ramp and a slide into the pool, fountains and a mushroom from which it rains, changing huts and palm trees. The pools slow you down, the fountains do not. Both halves are the same</li>
+<li><strong>Toy Store:</strong> aisles between giant shelves, two toy trains, towers of blocks to climb by jumping or over the ramp, and a checkout near each base. Both halves are the same</li>
+</ul>
+<p>Three maps are much bigger, about 80 by 80 metres. Both halves are the same there, too. With the usual number of bots they are calmer; choose more bots for a livelier match:</p>
+<ul>
+<li><strong>Pirate Island:</strong> two ships with a gangplank, a hill with four ramps and a cave below, two lagoons with bridges, a palm grove, a village and a treasure. A drum beside each ship bounces you onto its stern</li>
+<li><strong>Toy Castle:</strong> two castles behind moats, a market square in the middle, a village, hedges and an orchard. A ramp and a cushion in the yard lead onto the castle wall</li>
+<li><strong>Space Station:</strong> a rocket under an open dome, landing pads with hangars, tunnels, greenhouses, craters and rovers. Moon jumps bounce you onto the lookouts and the hangar roof</li>
+</ul>
+<h2 id="weapons">Weapons<a class="headerlink" href="#weapons" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Weapon</th>
+<th>What it is good at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Water Gun</td>
+<td>Fast stream, easy to aim, short range</td>
+</tr>
+<tr>
+<td>2 Water Balloon</td>
+<td>High arc, big splash that reaches everything nearby</td>
+</tr>
+<tr>
+<td>3 Slingshot</td>
+<td>Hold to pull back. Precise at long range</td>
+</tr>
+<tr>
+<td>4 Paint Blaster</td>
+<td>Medium range, leaves bright spots on everything</td>
+</tr>
+<tr>
+<td>5 Bubble Gun</td>
+<td>Cloud of slow bubbles that slow opponents down</td>
+</tr>
+<tr>
+<td>6 Snowball Launcher</td>
+<td>Big snowballs in an arc that slow opponents down for a moment</td>
+</tr>
+<tr>
+<td>7 Foam Dart Blaster</td>
+<td>One fast, straight foam dart for every press. Darts bounce off and lie around for a moment</td>
+</tr>
+<tr>
+<td>8 Confetti Cannon</td>
+<td>Bursts in the air after about 13 metres, or earlier beside an opponent, and reaches everyone around, but not behind walls</td>
+</tr>
+</tbody>
+</table>
+<p>Bubbles and snowballs slow you down, too: if a bot or another player hits you with them, you walk slower for a moment.</p>
+<p>While <strong>Show what is left in weapons</strong> is on in the settings, the Paint Blaster shoots the colour of the pot that is being used up; otherwise the colours are random. In a team, paint always has the colour of the team.</p>
+<p>An empty weapon refills by itself. Bots show a yellow exclamation mark before they spray. If they soak you, you return to a starting point and lose no points.</p>
+<p>In Practice, a balloon gives 1 point, a duck 2 (1 more if they move) and a bot 3.</p>
+<h2 id="easier-to-play">Easier to play<a class="headerlink" href="#easier-to-play" title="Permanent link">&para;</a></h2>
+<p>Choose <strong>Settings</strong>, then <strong>Easier to play</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text size</td>
+<td>Normal, Large or Largest. During a match, the text grows less, and on phones and tablets not at all, because there is no room</td>
+</tr>
+<tr>
+<td>Less movement on the screen</td>
+<td>The menus stand still, the camera does not sway, and points and the countdown only fade. Until you choose, the game follows your system</td>
+</tr>
+<tr>
+<td>Messages stay longer</td>
+<td>6 seconds instead of 2.6</td>
+</tr>
+<tr>
+<td>Press once to spray, and again to stop</td>
+<td>No need to hold the button. The slingshot is pulled back with one press and shoots with the next. Water balloons, darts and confetti still need one press each</td>
+</tr>
+<tr>
+<td>Always run</td>
+<td>Without holding a key</td>
+</tr>
+<tr>
+<td>Aiming help for mouse, keys and touch</td>
+<td>The view turns more slowly near something to splash. It never aims by itself. Controllers have a setting of their own under <strong>Keys and buttons</strong></td>
+</tr>
+</tbody>
+</table>
+<p>If the bots are too hard, choose <a href="#levels-of-bots">another level</a>.</p>
+<ul>
+<li><strong>Keyboard only:</strong> under <strong>Keys and buttons</strong>, give keys to <strong>Look left</strong>, <strong>Look right</strong>, <strong>Look up</strong>, <strong>Look down</strong> and <strong>Use weapon</strong>. A short press turns the view a little, and holding the key turns it faster.</li>
+<li><strong>Bot warning:</strong> a yellow arc with an exclamation mark points to a bot that is about to spray you, also behind you.</li>
+<li><strong>Teams:</strong> ● is blue and ▲ is orange, in the points and on the areas. The marker above an area is a ball or a cone.</li>
+<li><strong>Menus with the keyboard:</strong> Tab goes to the next button, the arrow keys choose a card or move a slider, Enter or Space presses, and Esc goes back to the button you came from. A dark ring shows where you are.</li>
+<li><strong>Screen readers:</strong> menus say the title of every new screen, the values of sliders and bars, and messages. Things that are still locked can be reached, too, and say how to earn them. A match itself cannot be followed with a screen reader.</li>
+<li><strong>High contrast in Windows:</strong> bars and chosen cards stay visible.</li>
+</ul>
+<h2 id="calmer-or-shorter-games">Calmer or shorter games<a class="headerlink" href="#calmer-or-shorter-games" title="Permanent link">&para;</a></h2>
+<p>Add options to the address, for example <a href="http://localhost:8080/?mode=practice&amp;bots=0&amp;minutes=2">http://localhost:8080/?mode=practice&amp;bots=0&amp;minutes=2</a>. All options are listed in <a href="../development/#url-options">Development</a>.</p>
+<h2 id="make-it-yours">Make it yours<a class="headerlink" href="#make-it-yours" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Character:</strong> seven costumes (astronaut, pirate, dinosaur, robot, superhero, explorer, cat), eight colours, hats, backpacks and extras. If the server is set up that way, some have to be earned by playing with an account. They are only for show and change nothing in the game.</li>
+<li><strong>Weapons:</strong> choose the one you start with. If a match does not allow it, you begin with another one.</li>
+<li><strong>Settings:</strong> volume of effects and nature sounds, mouse, touch or controller speed, keys and buttons, camera movement, graphics (Low, Medium, High) and the look of the game.</li>
+</ul>
+<p>Your choices are stored in your browser. With an account, the character and the player name are also stored on the server.</p>
+<h2 id="visual-styles">Visual styles<a class="headerlink" href="#visual-styles" title="Permanent link">&para;</a></h2>
+<p>The game uses the cel-shaded style, called Cartoon in the settings. Soft toy can be chosen there too, or with <a href="http://localhost:8080/?style=toy">http://localhost:8080/?style=toy</a>. The default is one line, <code>DEFAULT_STYLE</code>, in <code>src/game/GameConfig.ts</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../troubleshooting/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Troubleshooting">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Troubleshooting
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../together/" class="md-footer__link md-footer__link--next" aria-label="Next: Play together">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Play together
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
