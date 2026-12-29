@@ -1,0 +1,118 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      id: ${{ steps.names.outputs.id }}
+      name: ${{ steps.names.outputs.name }}
+      version: ${{ steps.names.outputs.version }}
+      image: ${{ steps.names.outputs.image }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - id: names
+        run: |
+          id=$(jq -r .id app.json)
+          {
+            echo "id=$id"
+            echo "name=$(jq -r .name app.json)"
+            echo "version=${GITHUB_REF_NAME#v}"
+            echo "image=$(jq -r .registry app.json)/$id"
+          } >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - env:
+          VERSION: ${{ steps.names.outputs.version }}
+        run: docker buildx build --target packages --build-arg VERSION="$VERSION" --output release .
+      - run: infrastructure/packages/test-install.sh release
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: packages
+          path: release/
+          if-no-files-found: error
+
+  # The program for ARM64 on such a computer.
+  arm:
+    needs: packages
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: packages
+          path: release
+      - run: |
+          sudo apt-get install -y ./release/*_arm64.deb
+          id=$(jq -r .id app.json)
+          node="/usr/lib/$id/node/bin/node"
+          sudo systemctl start "$id"
+          "$node" infrastructure/packages/check.mjs http://127.0.0.1:8080
+          sudo "$id" backup
+          # HTTPS, as docs/https.md says. Shows that the service, which has no fixed user, can read the key.
+          sudo openssl req -x509 -newkey rsa:2048 -nodes -days 825 -keyout "/etc/$id/tls/key.pem" -out "/etc/$id/tls/cert.pem" \
+            -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+          sudo chmod 640 "/etc/$id/tls/key.pem" "/etc/$id/tls/cert.pem"
+          printf 'https:\n  enabled: true\n  certificate: %s\n  key: %s\n' "/etc/$id/tls/cert.pem" "/etc/$id/tls/key.pem" \
+            | sudo tee -a "/etc/$id/config/server.yaml" > /dev/null
+          printf 'server:\n  port: 443\n' | sudo tee -a "/etc/$id/config/server.yaml" > /dev/null
+          sudo systemctl restart "$id"
+          sudo install -m 644 "/etc/$id/tls/cert.pem" cert.pem
+          NODE_EXTRA_CA_CERTS=cert.pem "$node" infrastructure/packages/check.mjs https://localhost known
+
+  publish:
+    needs: [checks, packages, arm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      packages: write
+    env:
+      VERSION: ${{ needs.packages.outputs.version }}
+      IMAGE: ${{ needs.packages.outputs.image }}
+      NAME: ${{ needs.packages.outputs.name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: packages
+          path: release
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      # A draft first, so that a failure leaves nothing for others to see, and "latest" where it was.
+      - run: |
+          kind=()
+          [[ $VERSION != *-* ]] || kind=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" release/* --title "$NAME $VERSION" --generate-notes --verify-tag --draft "${kind[@]}"
+      - run: |
+          tags=(-t "$IMAGE:$VERSION")
+          [[ $VERSION == *-* ]] || tags+=(-t "$IMAGE:latest")
+          docker buildx build --target release --platform linux/amd64,linux/arm64 --build-arg VERSION="$VERSION" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.version=$VERSION" \
+            "${tags[@]}" --push .
+      - run: gh release edit "$GITHUB_REF_NAME" --draft=false
+
+  # Each version in a folder of its own in the branch gh-pages, from which GitHub Pages serves them.
+  docs:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: gh-pages
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: echo -e "APP_UID=$(id -u)\nAPP_GID=$(id -g)" >> "$GITHUB_ENV"
+      - run: docker compose build docs
+      - run: infrastructure/docs/publish.sh "$GITHUB_REF_NAME"

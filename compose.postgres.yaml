@@ -1,0 +1,84 @@
+# Keeps the accounts in PostgreSQL instead of a file. Switched on with this line in .env:
+#
+#   COMPOSE_FILE=compose.yaml:compose.postgres.yaml
+#
+# Accounts are not copied from one to the other.
+
+# The databases have no open port: only the containers of this project can reach them.
+x-database: &database
+  image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+  environment:
+    POSTGRES_USER: splashyard
+    # Only used when the database is made. To change it later, see docs/from-sources.md.
+    POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-splashyard}
+    POSTGRES_DB: splashyard
+  healthcheck:
+    test: ["CMD", "pg_isready", "-U", "splashyard", "-d", "splashyard", "-h", "127.0.0.1"]
+    interval: 2s
+    retries: 30
+
+x-always-on: &always-on
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "5m", max-file: "3" }
+
+services:
+  # DATABASE_URL counts more than DATABASE_FILE.
+  server:
+    environment:
+      DATABASE_URL: postgres://splashyard:${DATABASE_PASSWORD:-splashyard}@db:5432/splashyard
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    <<: *database
+    volumes:
+      - accounts:/var/lib/postgresql/data
+
+  prod-server:
+    environment:
+      DATABASE_URL: postgres://splashyard:${DATABASE_PASSWORD:-splashyard}@prod-db:5432/splashyard
+      # Empty without a password of your own. The server then warns.
+      DATABASE_PASSWORD_CHOSEN: ${DATABASE_PASSWORD:+yes}
+    depends_on:
+      prod-db:
+        condition: service_healthy
+
+  prod-db:
+    <<: [*database, *always-on]
+    profiles: [prod, https]
+    mem_limit: 512m
+    volumes:
+      - prod-accounts:/var/lib/postgresql/data
+
+  prod:
+    depends_on: [backup]
+
+  # Saves the accounts to the folder backups/ every day.
+  backup:
+    <<: *always-on
+    profiles: [prod, https]
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    command: /backup.sh
+    environment:
+      PGHOST: prod-db
+      PGUSER: splashyard
+      PGPASSWORD: ${DATABASE_PASSWORD:-splashyard}
+      PGDATABASE: splashyard
+      # Names the files by the day. The same as server.time_zone in config/server.yaml.
+      TZ: Europe/Madrid
+    mem_limit: 128m
+    volumes:
+      - ./deploy/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    depends_on:
+      prod-db:
+        condition: service_healthy
+
+volumes:
+  # Accounts and progress. Deleting these deletes them for good.
+  accounts:
+  prod-accounts:

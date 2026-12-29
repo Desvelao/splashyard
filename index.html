@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>%APP_NAME%</title>
+    <meta name="theme-color" content="#c9ecff" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-apple-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <style>
+      html, body { margin: 0; overflow: hidden; background: #c9ecff; font-family: system-ui, sans-serif; }
+      #loading, #problem {
+        position: fixed; inset: 0; z-index: 10; display: grid; align-content: center; justify-items: center; gap: 16px;
+        padding: 24px; background: #c9ecff; color: #1c1a2e; text-align: center;
+      }
+      #loading strong, #problem h1 { margin: 0; font-size: 32px; font-weight: 900; }
+      #problem p { max-width: 30em; margin: 0; font-size: 18px; line-height: 1.4; }
+      #problem button {
+        min-height: 48px; padding: 0 28px; border: 4px solid #1c1a2e; border-radius: 999px; background: #ffd91a;
+        color: inherit; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer;
+      }
+      #loading i {
+        width: min(280px, 70vw); height: 18px; border: 4px solid #1c1a2e; border-radius: 999px;
+        background: linear-gradient(90deg, #ffd91a var(--progress, 5%), #fff var(--progress, 5%));
+      }
+      canvas { display: block; touch-action: none; }
+      .style-switcher { position: fixed; top: 16px; left: 16px; display: flex; gap: 8px; }
+      .style-switcher a {
+        padding: 8px 14px; border-radius: 999px; background: #fff; color: #222;
+        text-decoration: none; font-weight: 600;
+      }
+      .style-switcher a[aria-current] { background: #222; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" role="img" aria-label="The world of the game"></canvas>
+    <div id="loading" role="status"><strong>%APP_NAME%</strong><i></i><span data-text>Filling the water tanks...</span></div>
+    <div id="turn" role="status" data-text>Please turn your device</div>
+    <noscript>Please switch on JavaScript to play. <span lang="es">Activa JavaScript para jugar.</span></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

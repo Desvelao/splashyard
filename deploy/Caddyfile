@@ -1,0 +1,16 @@
+# HTTPS in front of the game, started with: docker compose --profile https up -d --build https
+{
+	# Nothing about visitors is written down.
+	log default {
+		level ERROR
+	}
+	admin off
+	# Browsers do not send a name when the address is only a number.
+	default_sni "{$SITE_ADDRESS:localhost}"
+	skip_install_trust
+}
+
+{$SITE_ADDRESS:localhost} {
+	{$SITE_TLS}
+	reverse_proxy prod:80
+}

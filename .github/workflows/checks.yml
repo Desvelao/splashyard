@@ -1,0 +1,88 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Before a release.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      # The containers write into the working copy, so they need its owner.
+      - run: echo -e "APP_UID=$(id -u)\nAPP_GID=$(id -g)" >> "$GITHUB_ENV"
+      - run: docker compose build app test
+      - run: docker compose run --rm --no-deps app npm run typecheck
+      # With both databases.
+      - run: docker compose run --rm test
+      - run: docker compose --profile prod build
+      - run: docker compose -f compose.yaml -f compose.postgres.yaml --profile https config --quiet
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - run: echo -e "APP_UID=$(id -u)\nAPP_GID=$(id -g)" >> "$GITHUB_ENV"
+      - run: docker compose build app
+      # What a release contains. Known low and moderate ones are in packages of the panel; the moderate one is
+      # in code for signing in with other websites, which is not used.
+      - run: docker compose run --rm --no-deps app npm audit --omit=dev --audit-level=high
+      - run: docker run --rm -v "$PWD:/repository:ro" ghcr.io/gitleaks/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854 git /repository
+
+  # So that a release does not fail only once its tag exists.
+  packages:
+    # A release builds and tries them itself, and calls these checks too.
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - run: docker buildx build --target packages --build-arg VERSION=0.0.0 --output release .
+      - run: infrastructure/packages/test-install.sh release
+      - run: docker buildx build --target release --build-arg VERSION=0.0.0 .
+
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: echo -e "APP_UID=$(id -u)\nAPP_GID=$(id -g)" >> "$GITHUB_ENV"
+      - run: docker compose build docs
+      - run: docker compose run --rm --no-deps docs mkdocs build --strict
+
+  # Draws in software, which takes long.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: echo -e "APP_UID=$(id -u)\nAPP_GID=$(id -g)" >> "$GITHUB_ENV"
+      - run: docker compose build app server
+      - run: docker compose run --rm e2e npx playwright test --shard=${{ matrix.shard }}/3
+      - if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: test-results-${{ matrix.shard }}
+          path: |
+            test-results/
+            docs/screenshots/
+          if-no-files-found: ignore

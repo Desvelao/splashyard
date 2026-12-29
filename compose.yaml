@@ -1,0 +1,227 @@
+# The settings of the game server are in config/server.yaml. Ports and addresses are here: change them in a
+# file of your own, compose.override.yaml, see docs/from-sources.md. Only secrets go into .env.
+# Accounts are in an encrypted file; if DATABASE_PASSWORD is empty, the server makes a password. For PostgreSQL see compose.postgres.yaml.
+x-build: &build
+  context: .
+  args:
+    USER_ID: ${APP_UID:-1000}
+    GROUP_ID: ${APP_GID:-1000}
+
+x-dev: &dev
+  build:
+    <<: *build
+    target: dev
+
+# For everything that runs all the time.
+x-always-on: &always-on
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "5m", max-file: "3" }
+
+services:
+  app:
+    <<: *dev
+    ports:
+      - "127.0.0.1:5173:5173"
+    networks:
+      default:
+        # Chrome forces HTTPS on the host name "app", so tests use this alias.
+        aliases: [devserver]
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5173').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      retries: 30
+
+  # Game server for playing together. It has no port of its own: browsers reach
+  # it through the website. Playing alone works without it.
+  server:
+    <<: *dev
+    command: npm run server
+    ports:
+      - "127.0.0.1:5174:2568" # admin panel, if it is switched on
+    environment:
+      # Fixed inside the containers, so that the settings cannot break the way to them.
+      HOST: &all-addresses ""
+      PORT: &game-port "2567"
+      ADMIN_PORT: &panel-port "2568"
+      DATABASE_FILE: /data/accounts.sqlite
+      DATABASE_PASSWORD: &password ${DATABASE_PASSWORD:-}
+      DATABASE_PASSWORD_BEFORE: &password-before ${DATABASE_PASSWORD_BEFORE:-}
+      # The production version shares the folder config, but not the accounts.
+      DATABASE_PASSWORD_FILE: /app/config/database-dev.password
+      ADMIN_HOST: 0.0.0.0
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:2567/__healthcheck').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 2s
+      retries: 30
+
+  # All unit tests, also those that need PostgreSQL: docker compose run --rm test
+  test:
+    <<: *dev
+    profiles: [test]
+    command: npm test
+    environment:
+      TEST_DATABASE_URL: postgres://test:test@test-db:5432/test
+    depends_on:
+      test-db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+
+  # Keeps nothing.
+  test-db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    profiles: [test]
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "test", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 30
+    tmpfs: [/var/lib/postgresql/data]
+
+  # Browser tests: docker compose run --rm e2e
+  e2e:
+    profiles: [e2e]
+    image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 # keep in step with @playwright/test
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    working_dir: /app
+    environment:
+      BASE_URL: ${BASE_URL:-http://devserver:5173}
+      CI: ${CI:-}
+      HOME: /tmp
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    depends_on:
+      app:
+        condition: service_healthy
+      server:
+        condition: service_healthy
+    command: npx playwright test
+
+  # The production version: docker compose --profile prod up -d --build prod
+  prod:
+    <<: *always-on
+    profiles: [prod, https]
+    build:
+      <<: *build
+      target: prod
+    ports:
+      # Only this computer can connect.
+      # See docs/from-sources.md before changing it.
+      - "127.0.0.1:8080:80"
+    environment:
+      # Web servers in front, which may say for whom they ask. Normally the one of the profile https.
+      # This is nginx, which cannot read server.yaml: add your own web server here, in compose.override.yaml.
+      GATEWAYS: 10.213.77.10
+    networks: [default, front]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      start_interval: 1s
+      start_period: 20s
+    depends_on: [prod-server]
+
+  prod-server:
+    <<: *always-on
+    profiles: [prod, https]
+    build:
+      <<: *build
+      target: prod-server
+    ports:
+      - "127.0.0.1:8081:2568" # admin panel
+    environment:
+      HOST: *all-addresses
+      PORT: *game-port
+      ADMIN_PORT: *panel-port
+      DATABASE_FILE: /data/accounts.sqlite
+      DATABASE_PASSWORD: *password
+      DATABASE_PASSWORD_BEFORE: *password-before
+      BACKUP_FOLDER: /backups # once a day: the last 7 days and the last 4 weeks
+      ADMIN_HOST: 0.0.0.0
+      CONFIG_FILE: /config/server.yaml
+    mem_limit: 1g
+    volumes:
+      # The folder, not the file: the panel replaces the file when it saves. Also has the password of the accounts.
+      - ./config:/config
+      - ./backups:/backups
+      - prod-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:2567/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      start_interval: 1s
+      start_period: 30s
+
+  # HTTPS in front of it: docker compose --profile https up -d --build https
+  https:
+    <<: *always-on
+    profiles: [https]
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    environment:
+      # A public name gets a certificate by itself. Without one: SITE_TLS "tls internal"
+      SITE_ADDRESS: localhost
+      SITE_TLS: ""
+    mem_limit: 128m
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates of your own: SITE_TLS=tls /tls/cert.pem /tls/key.pem
+      - ./tls:/tls:ro
+      - certificates:/data
+    networks:
+      front:
+        # Fixed, because this is the only address that prod believes.
+        ipv4_address: 10.213.77.10
+    depends_on: [prod]
+
+  # The image of a release for the browser tests, see docs/development.md.
+  release:
+    profiles: [release]
+    build:
+      <<: *build
+      target: release
+    healthcheck:
+      interval: 2s
+    networks:
+      default:
+        aliases: [releaseserver]
+    tmpfs: ["/data:uid=1000,gid=1000"]
+
+  # The documentation, reloading on changes: docker compose up docs
+  docs:
+    profiles: [docs]
+    build: infrastructure/docs
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    volumes:
+      - .:/docs
+    ports:
+      - "127.0.0.1:8000:8000"
+
+networks:
+  default:
+  # Between the HTTPS server and prod. If these numbers are taken, see docs/from-sources.md.
+  front:
+    ipam:
+      config:
+        - subnet: 10.213.77.0/24
+
+volumes:
+  node_modules:
+  # Accounts and progress. Deleting these deletes them for good.
+  data:
+  prod-data:
+  certificates:

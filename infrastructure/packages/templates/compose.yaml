@@ -1,0 +1,69 @@
+# @APP_NAME@ @VERSION@: docker compose up -d, then open http://localhost:8080
+# Change ports and addresses in a file of your own beside this one, compose.override.yaml, and keep only
+# secrets in .env. The settings of the game are in server.yaml. See @DOCS@/latest/server/
+name: @APP_ID@
+
+services:
+  game:
+    image: @IMAGE@:@VERSION@
+    ports:
+      # 127.0.0.1 is this computer only; the address of this computer lets others connect.
+      - "127.0.0.1:8080:8080"
+      # The administration panel, if server.yaml has an administrator.
+      - "127.0.0.1:8081:8081"
+    environment:
+      # The HTTPS server below. Name your own web server in server.yaml, under server.gateways.
+      GATEWAYS: https
+      # Of the file with the accounts. Empty: the server makes one. See @DOCS@/latest/database/
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-}
+      DATABASE_PASSWORD_BEFORE: ${DATABASE_PASSWORD_BEFORE:-}
+      # PostgreSQL instead of the file with the accounts.
+      DATABASE_URL: ${DATABASE_URL:-}
+    volumes:
+      # Accounts, settings and backups
+      - data:/data
+    restart: unless-stopped
+
+  # HTTPS, switched on in compose.override.yaml. See @DOCS@/latest/https/
+  # A public name gets a certificate by itself. Without one: SITE_TLS "tls internal"
+  # With your own files in ./tls: SITE_TLS "tls /tls/cert.pem /tls/key.pem"
+  https:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    profiles: [https]
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    # Here rather than below: only then does a change count with the next "up".
+    environment:
+      SITE_ADDRESS: localhost
+      SITE_TLS: ""
+    configs:
+      - source: caddy
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - ./tls:/tls:ro
+      - certificates:/data
+    depends_on: [game]
+    restart: unless-stopped
+
+configs:
+  caddy:
+    content: |
+      {
+        # Nothing about visitors is written down.
+        log default {
+          level ERROR
+        }
+        admin off
+        skip_install_trust
+        # Browsers do not say which name they want if the address is a number.
+        default_sni "{$$SITE_ADDRESS}"
+      }
+      {$$SITE_ADDRESS} {
+        {$$SITE_TLS}
+        reverse_proxy game:8080
+      }
+
+volumes:
+  data:
+  certificates:

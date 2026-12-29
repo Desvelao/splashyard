@@ -1,0 +1,94 @@
+# Settings of the game server, in the file server.yaml. An installed game makes it
+# from server.example.yaml at the first start. From the sources, copy it yourself:
+#
+#   cp config/server.example.yaml config/server.yaml && chmod 600 config/server.yaml
+#
+# Whatever is missing has the value shown here. Changes by hand need a restart. The
+# panel changes this file by itself, keeps the comments, and needs no restart.
+# Passwords of the database are not here but in the environment.
+
+# Where the game can be reached, and more that depends on the computer. Without a line,
+# what the installation has counts. With Docker, addresses and ports are in the compose
+# files instead, and only time_zone and gateways count.
+#server:
+#  # 127.0.0.1 is this computer only; 0.0.0.0 everybody who can reach it.
+#  host: 127.0.0.1
+#  port: 8080
+#  # Decides when a new day begins, for the playing time and the backups.
+#  time_zone: Europe/Madrid
+#  # A web server in front that forwards to the game, so that limits go by the players' addresses.
+#  gateways: [127.0.0.1]
+
+accounts:
+  # Which new accounts are allowed. At least one:
+  #   family    managed by parents: a PIN, up to six players, limits for playing
+  #   regular   one player, without a PIN and without limits
+  types: [family, regular]
+  # open: everybody can create an account. closed: only the administrator can.
+  signup: open
+  # The PIN, and the parents' limits for family accounts.
+  parental_controls: true
+
+# What people can do without an account:
+#   all     play alone and together. A child can sign out to avoid the parents' limits.
+#   alone   only play alone
+#   none    nothing
+guests: all
+
+# Matches bring points, levels and stickers. The panel can change this, too.
+progression:
+  enabled: true
+  # true: some hats, things for the back and extras have to be earned with them.
+  # false: everybody can choose everything. Without progression, nothing is locked.
+  lock_items: false
+
+# true: players can type their own name. The others in a room see it, and there is
+# no filter for words. false: names come from a ready-made list. The panel can change this.
+custom_names: false
+
+# Totals for Prometheus at /multiplayer/api/metrics: rooms, players, accounts. No
+# names. The panel can change this.
+metrics:
+  enabled: false
+  # 16 characters or more, sent as a bearer token. Without it, anyone who can reach
+  # the game can read the numbers.
+  #token: "..."
+
+# The weapons that players can choose from for a match. The panel can change this, too.
+weapons:
+  # Players may also choose single weapons.
+  own_choice: true
+  # 1 to 12 presets. The first one is used until somebody chooses. Each has a name of at
+  # most 24 characters and either all weapons or a list of: water-gun, water-balloon,
+  # slingshot, paint-blaster, bubble-gun, snowball-launcher, foam-dart-blaster,
+  # confetti-cannon. Territory Control always has the paint blaster, too.
+  presets:
+    - name: Everything
+      weapons: all
+    - name: Only water
+      weapons: [water-gun, water-balloon]
+    - name: Gentle
+      weapons: [water-gun, bubble-gun, confetti-cannon]
+    - name: Throw and aim
+      weapons: [water-balloon, slingshot, snowball-launcher, foam-dart-blaster]
+
+# The administration panel is off without this part. The e-mail is only a name for
+# signing in and can be made up. The password needs at least 12 characters.
+#admin:
+#  email: me@home.example
+#  password: "..."
+#  # true if the panel is only reached through HTTPS
+#  https: false
+#  # Where the panel can be reached. Better not open to others.
+#  host: 127.0.0.1
+#  port: 8081
+
+# Encrypted connections, only if browsers connect to the game server itself. With
+# Caddy or another web server in front, that one does it. Counts after a restart.
+#https:
+#  enabled: true
+#  # PEM files. Paths that do not begin with / begin at the folder of this file.
+#  # A renewed certificate counts within a minute.
+#  certificate: tls/cert.pem  # with the certificates in between, if there are any
+#  key: tls/key.pem           # without a password
+#  redirect_port: 80          # leads http:// to https://. May be left out

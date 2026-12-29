@@ -1,0 +1,11 @@
+{
+  "id": "splashyard",
+  "name": "Splashyard",
+  "description": "A colourful, child-friendly first-person splash game in the browser",
+  "maintainer": "Desvelao <iamdesvelao@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/Desvelao/splashyard",
+  "repository": "https://github.com/Desvelao/splashyard",
+  "docs": "https://desvelao.github.io/splashyard",
+  "registry": "ghcr.io/desvelao"
+}

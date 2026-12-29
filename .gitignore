@@ -1,0 +1,38 @@
+node_modules/
+dist/
+dist-server/
+release/
+test-results/
+playwright-report/
+.env*
+!.env.example
+# Your own ports and addresses for Docker Compose
+compose.override.yaml
+# Contains the password of the administrator
+config/*
+!config/server.example.yaml
+# Certificates and accounts
+/tls/
+*.pem
+*.key
+*.sqlite*
+__pycache__/
+# Pictures that the browser tests take again on every run. Only bots.png and readme-*.png are shown on pages.
+docs/screenshots/*
+!docs/screenshots/bots.png
+!docs/screenshots/readme-*.png
+docs/style-preview/
+
+# Local backlog of tasks.
+tasks.csv
+
+# Added by git-repo-prep
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
+*.p12
+*.pfx
+.claude/settings.local.json
