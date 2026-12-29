@@ -20,7 +20,7 @@ jobs:
       version: ${{ steps.names.outputs.version }}
       image: ${{ steps.names.outputs.image }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: names
         run: |
           id=$(jq -r .id app.json)
@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: packages
@@ -83,7 +83,7 @@ jobs:
       NAME: ${{ needs.packages.outputs.name }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: packages
@@ -112,7 +112,7 @@ jobs:
       contents: write
     concurrency: gh-pages
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: echo -e "APP_UID=$(id -u)\nAPP_GID=$(id -g)" >> "$GITHUB_ENV"
       - run: docker compose build docs
       - run: infrastructure/docs/publish.sh "$GITHUB_REF_NAME"
