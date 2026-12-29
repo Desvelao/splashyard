@@ -6,7 +6,7 @@
 
 # The databases have no open port: only the containers of this project can reach them.
 x-database: &database
-  image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+  image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
   environment:
     POSTGRES_USER: splashyard
     # Only used when the database is made. To change it later, see docs/from-sources.md.
@@ -60,7 +60,7 @@ services:
   backup:
     <<: *always-on
     profiles: [prod, https]
-    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
     user: "${APP_UID:-1000}:${APP_GID:-1000}"
     command: /backup.sh
     environment:
